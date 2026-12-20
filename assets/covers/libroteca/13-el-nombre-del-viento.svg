@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" width="600" height="900" role="img" aria-label="Portada de El nombre del viento">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2a1a08"/>
+      <stop offset="1" stop-color="#0d0702"/>
+    </linearGradient>
+    <pattern id="grain" width="6" height="6" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="0.6" fill="#ffffff" opacity="0.06"/>
+    </pattern>
+  </defs>
+  <rect width="600" height="900" fill="url(#bg)"/>
+  <rect width="600" height="900" fill="url(#grain)"/>
+  <rect x="24" y="24" width="552" height="852" fill="none" stroke="#fbbf24" stroke-opacity="0.5" stroke-width="2"/>
+  <text x="96" y="70" fill="#fbbf24" font-family="Arial, Helvetica, sans-serif" font-size="15" letter-spacing="4">DAW BOOKS</text>
+  <text x="552" y="70" text-anchor="end" fill="#fbbf24" font-family="Arial, Helvetica, sans-serif" font-size="15" letter-spacing="2">2007</text>
+  <path d="M300 320 m0 -130 a130 130 0 1 1 -92 222 a104 104 0 1 0 147 -166 a78 78 0 1 1 -55 133 a52 52 0 1 0 73 -83" fill="none" stroke="#fbbf24" stroke-width="3" opacity="0.85"/>
+  <circle cx="300" cy="320" r="12" fill="#fbbf24"/>
+  <text x="96" y="570" fill="#f7f2ff" font-family="Georgia, 'Times New Roman', serif" font-size="54" font-weight="700" letter-spacing="1">EL NOMBRE</text>
+  <text x="96" y="632" fill="#f7f2ff" font-family="Georgia, 'Times New Roman', serif" font-size="54" font-weight="700" letter-spacing="1">DEL VIENTO</text>
+
+  <line x1="48" y1="760" x2="150" y2="760" stroke="#fbbf24" stroke-width="4"/>
+  <text x="96" y="806" fill="#f7f2ff" font-family="Arial, Helvetica, sans-serif" font-size="21" letter-spacing="2">PATRICK ROTHFUSS</text>
+  <text x="96" y="846" fill="#fbbf24" font-family="Arial, Helvetica, sans-serif" font-size="13" letter-spacing="3">TAPA DURA</text>
+</svg>

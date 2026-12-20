@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" width="600" height="900" role="img" aria-label="Portada de La guía del autoestopista galáctico">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#12240f"/>
+      <stop offset="1" stop-color="#050a04"/>
+    </linearGradient>
+    <pattern id="grain" width="6" height="6" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="0.6" fill="#ffffff" opacity="0.06"/>
+    </pattern>
+  </defs>
+  <rect width="600" height="900" fill="url(#bg)"/>
+  <rect width="600" height="900" fill="url(#grain)"/>
+  <rect x="24" y="24" width="552" height="852" fill="none" stroke="#a3e635" stroke-opacity="0.5" stroke-width="2"/>
+  <text x="96" y="70" fill="#a3e635" font-family="Arial, Helvetica, sans-serif" font-size="15" letter-spacing="4">PAN BOOKS</text>
+  <text x="552" y="70" text-anchor="end" fill="#a3e635" font-family="Arial, Helvetica, sans-serif" font-size="15" letter-spacing="2">1979</text>
+  <line x1="430" y1="320" x2="478" y2="320" stroke="#a3e635" stroke-width="2" opacity="0.55"/>
+  <line x1="420" y1="370" x2="464" y2="388" stroke="#a3e635" stroke-width="2" opacity="0.55"/>
+  <line x1="392" y1="412" x2="426" y2="446" stroke="#a3e635" stroke-width="2" opacity="0.55"/>
+  <line x1="350" y1="440" x2="368" y2="484" stroke="#a3e635" stroke-width="2" opacity="0.55"/>
+  <line x1="300" y1="450" x2="300" y2="498" stroke="#a3e635" stroke-width="2" opacity="0.55"/>
+  <line x1="250" y1="440" x2="232" y2="484" stroke="#a3e635" stroke-width="2" opacity="0.55"/>
+  <line x1="208" y1="412" x2="174" y2="446" stroke="#a3e635" stroke-width="2" opacity="0.55"/>
+  <line x1="180" y1="370" x2="136" y2="388" stroke="#a3e635" stroke-width="2" opacity="0.55"/>
+  <line x1="170" y1="320" x2="122" y2="320" stroke="#a3e635" stroke-width="2" opacity="0.55"/>
+  <line x1="180" y1="270" x2="136" y2="252" stroke="#a3e635" stroke-width="2" opacity="0.55"/>
+  <line x1="208" y1="228" x2="174" y2="194" stroke="#a3e635" stroke-width="2" opacity="0.55"/>
+  <line x1="250" y1="200" x2="232" y2="156" stroke="#a3e635" stroke-width="2" opacity="0.55"/>
+  <line x1="300" y1="190" x2="300" y2="142" stroke="#a3e635" stroke-width="2" opacity="0.55"/>
+  <line x1="350" y1="200" x2="368" y2="156" stroke="#a3e635" stroke-width="2" opacity="0.55"/>
+  <line x1="392" y1="228" x2="426" y2="194" stroke="#a3e635" stroke-width="2" opacity="0.55"/>
+  <line x1="420" y1="270" x2="464" y2="252" stroke="#a3e635" stroke-width="2" opacity="0.55"/>
+  <circle cx="300" cy="320" r="92" fill="#a3e635" opacity="0.16"/>
+  <circle cx="300" cy="320" r="92" fill="none" stroke="#a3e635" stroke-width="3"/>
+
+  <text x="96" y="540" fill="#f7f2ff" font-family="Georgia, 'Times New Roman', serif" font-size="46" font-weight="700" letter-spacing="1">GUÍA DEL</text>
+  <text x="96" y="602" fill="#f7f2ff" font-family="Georgia, 'Times New Roman', serif" font-size="46" font-weight="700" letter-spacing="1">AUTOESTOPISTA</text>
+  <text x="96" y="664" fill="#f7f2ff" font-family="Georgia, 'Times New Roman', serif" font-size="46" font-weight="700" letter-spacing="1">GALÁCTICO</text>
+
+  <line x1="48" y1="760" x2="150" y2="760" stroke="#a3e635" stroke-width="4"/>
+  <text x="96" y="806" fill="#f7f2ff" font-family="Arial, Helvetica, sans-serif" font-size="21" letter-spacing="2">DOUGLAS ADAMS</text>
+  <text x="96" y="846" fill="#a3e635" font-family="Arial, Helvetica, sans-serif" font-size="13" letter-spacing="3">BOLSILLO</text>
+</svg>

@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cinemanía - Bitácora Friki</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon/retro-cassette.svg">
+</head>
+<body class="page-cinemania">
+  <!-- Scanline Retro CRT Atmosphere Layer -->
+  <div class="crt-scanlines page-crt-scanlines" aria-hidden="true"></div>
+
+  <!-- BEGIN: MainHeader -->
+  <header class="home-header">
+    <div class="home-header__inner">
+      <a class="brand" href="index.html#inicio" aria-label="Bitácora Friki - inicio">
+        <span class="brand__name">BITÁCORA FRIKI</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navegación principal">
+        <a class="main-nav__link" href="index.html">Inicio</a>
+        <a class="main-nav__link" href="blockbuster.html">El Blockbuster</a>
+        <a class="main-nav__link" href="disquera.html">La Disquera</a>
+        <a class="main-nav__link" href="libroteca.html">La Libroteca</a>
+        <a class="main-nav__link main-nav__link--active" href="cinemania.html" aria-current="page">Cinemanía</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="search-button" type="button" aria-label="Buscar" aria-haspopup="dialog" aria-controls="searchModal" title="Buscar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="m16.5 16.5 4 4"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <!-- END: MainHeader -->
+
+  <!-- BEGIN: Cinemanía (televisor retro + playlist) -->
+  <main class="cinemania-main" id="cinemania">
+    <section class="cinemania-head" aria-labelledby="cinemania-title">
+      <div class="cinemania-head__title">
+        <h1 id="cinemania-title">CINEMANÍA</h1>
+        <p class="cinemania-head__sub">TELEVISOR RETRO &amp; PLAYLIST DE ENLACES</p>
+      </div>
+      <p class="cinemania-head__badge" aria-hidden="true">
+        <span class="cinemania-head__badge-dot"></span>
+        EMISIÓN EN DIRECTO · 80s
+      </p>
+    </section>
+
+    <div class="cinemania-stage">
+      <!-- Televisor CRT retro -->
+      <section class="retro-tv" id="retroTv" data-power="on" data-state="empty" aria-label="Televisor retro de Cinemanía">
+        <div class="retro-tv__cabinet">
+          <div class="retro-tv__screen-bezel">
+            <div class="retro-tv__screen" id="tvScreen">
+              <div class="retro-tv__noise" id="tvNoise" aria-hidden="true"></div>
+
+              <iframe
+                class="retro-tv__player"
+                id="tvPlayerFrame"
+                title="Reproductor del televisor de Cinemanía"
+                allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; fullscreen"
+                allowfullscreen
+                referrerpolicy="strict-origin-when-cross-origin"
+                sandbox="allow-scripts allow-same-origin allow-presentation allow-popups allow-popups-to-escape-sandbox"
+                hidden></iframe>
+
+              <div class="retro-tv__message" id="tvScreenMessage">
+                <p class="retro-tv__message-kicker" id="tvMessageKicker">CANAL 00</p>
+                <p class="retro-tv__message-title font-display" id="tvMessageTitle">SIN SEÑAL</p>
+                <p class="retro-tv__message-text" id="tvMessageText">Añade enlaces desde las fichas de El Blockbuster, La Disquera o La Libroteca para sintonizarlos aquí.</p>
+                <a class="retro-tv__message-link" id="tvMessageLink" href="#" target="_blank" rel="noopener noreferrer" hidden>Abrir enlace externo ↗</a>
+              </div>
+
+              <div class="retro-tv__osd" id="tvOsd" aria-hidden="true" data-visible="false">
+                <span class="retro-tv__osd-channel" id="tvOsdChannel">CH 01</span>
+                <span class="retro-tv__osd-title" id="tvOsdTitle">CINEMANÍA</span>
+              </div>
+
+              <div class="retro-tv__glass" aria-hidden="true"></div>
+            </div>
+
+            <div class="retro-tv__chin" aria-hidden="true">
+              <span class="retro-tv__plate">BITÁCORA FRIKI · COLOR TV</span>
+              <span class="retro-tv__slot"></span>
+            </div>
+          </div>
+
+          <div class="retro-tv__panel">
+            <div class="retro-tv__auto" aria-hidden="true">
+              <span class="retro-tv__auto-text">AUTO-OFF</span>
+              <span class="retro-tv__led" id="tvPowerLed" data-state="on"></span>
+            </div>
+
+            <div class="retro-tv__dial-module">
+              <button type="button" class="retro-tv__dial" id="tvPrevBtn" aria-label="Canal anterior" title="Canal anterior">
+                <span class="retro-tv__dial-cap" aria-hidden="true"></span>
+              </button>
+              <span class="retro-tv__dial-caption" aria-hidden="true">CH −</span>
+            </div>
+
+            <div class="retro-tv__dial-module">
+              <button type="button" class="retro-tv__dial" id="tvNextBtn" aria-label="Canal siguiente" title="Canal siguiente">
+                <span class="retro-tv__dial-cap" aria-hidden="true"></span>
+              </button>
+              <span class="retro-tv__dial-caption" aria-hidden="true">CH +</span>
+            </div>
+
+
+            <div class="retro-tv__buttons">
+              <div class="retro-tv__button-group">
+                <button type="button" class="retro-tv__button" id="tvPowerBtn" aria-label="Apagar el televisor" aria-pressed="true" title="Encender / apagar"></button>
+                <span class="retro-tv__button-label" aria-hidden="true">POWER</span>
+              </div>
+              <div class="retro-tv__button-group">
+                <button type="button" class="retro-tv__button" id="tvRandomBtn" aria-label="Sintonizar un canal al azar" title="Canal aleatorio"></button>
+                <span class="retro-tv__button-label" aria-hidden="true">RANDOM</span>
+              </div>
+              <div class="retro-tv__button-group">
+                <a class="retro-tv__button retro-tv__button--link is-disabled" id="tvExternalBtn" target="_blank" rel="noopener noreferrer" aria-label="Abrir el enlace actual en una pestaña nueva" title="Abrir enlace actual" aria-disabled="true" tabindex="-1"></a>
+                <span class="retro-tv__button-label" aria-hidden="true">OPEN</span>
+              </div>
+            </div>
+
+            <span class="retro-tv__hand" aria-hidden="true">
+              <svg viewBox="0 0 22 26" focusable="false">
+                <path d="M9 1h4v2H9zM9 3h4v2H9zM9 5h4v2H9zM9 7h4v2H9zM5 8h4v2H5zM5 10h4v2H5zM9 9h9v2H9zM9 11h9v2H9zM7 12h11v2H7zM7 14h11v2H7zM8 16h9v2H8zM9 18h7v2H9zM10 20h5v2h-5zM11 22h3v3h-3z" fill="#f5f4ef"/>
+                <path d="M9 0h5v1H9zM9 2h5v1H9zM9 4h5v1H9zM9 6h5v1H9zM4 8h5v1H4zM4 10h5v1H4zM9 8h10v1H9zM9 10h10v1H9zM6 12h13v1H6zM6 14h13v1H6zM7 16h11v1H7zM8 18h9v1H8zM9 20h7v1H9zM10 22h5v1h-5zM10 23h5v1h-5zM10 24h5v1h-5z" fill="#2c2d36" opacity="0.9"/>
+              </svg>
+            </span>
+          </div>
+        </div>
+        <div class="retro-tv__feet" aria-hidden="true"><span></span><span></span></div>
+      </section>
+
+      <!-- Ventana de playlist (mismo estilo que los pop-ups) -->
+      <aside class="tv-playlist vhs-modal__window" id="playlistWindow" aria-labelledby="playlistTitle">
+        <header class="vhs-modal__titlebar">
+          <div class="vhs-modal__bar-brand">
+            <span class="vhs-modal__bar-icon" aria-hidden="true">▶</span>
+            <span class="vhs-modal__bar-title" id="playlistTitle">CINEMANÍA // PLAYLIST - ARCHIVO DE ENLACES</span>
+          </div>
+          <span class="vhs-modal__bar-lines" aria-hidden="true"></span>
+          <button class="vhs-modal__close tv-playlist__refresh" id="playlistRefreshBtn" type="button" aria-label="Actualizar playlist" title="Actualizar playlist">
+            <span aria-hidden="true">↻</span>
+          </button>
+        </header>
+
+        <div class="tv-playlist__body">
+          <div class="tv-playlist__summary">
+            <span class="tv-playlist__count" id="playlistCount">0 ENLACES</span>
+            <span class="tv-playlist__hint">FICHAS → + AÑADIR LINK</span>
+          </div>
+
+          <p class="vhs-sr-only" id="playlistStatus" role="status" aria-live="polite"></p>
+
+          <ul class="tv-playlist__list" id="playlistList" aria-label="Enlaces guardados en las secciones" hidden></ul>
+
+          <div class="tv-playlist__empty" id="playlistEmpty">
+            <p class="tv-playlist__empty-title font-display">PLAYLIST VACÍA</p>
+            <p class="tv-playlist__empty-text">Abre la ficha de una cinta, un disco o un libro y pulsa <strong>+ AÑADIR LINK</strong> para guardar una URL <code>https://</code>. Los enlaces aparecerán aquí y podrás sintonizarlos en el televisor.</p>
+            <ul class="tv-playlist__steps">
+              <li><span class="tv-playlist__step-tag tv-playlist__step-tag--cine">CINE</span> El Blockbuster</li>
+              <li><span class="tv-playlist__step-tag tv-playlist__step-tag--musica">MÚSICA</span> La Disquera</li>
+              <li><span class="tv-playlist__step-tag tv-playlist__step-tag--libros">LIBROS</span> La Libroteca</li>
+            </ul>
+          </div>
+        </div>
+
+        <footer class="tv-playlist__footer">
+          <span class="tv-playlist__now-label" aria-hidden="true">AHORA EN TV</span>
+          <span class="tv-playlist__now" id="playlistNow">SIN SINTONIZAR</span>
+        </footer>
+      </aside>
+    </div>
+  </main>
+  <!-- END: Cinemanía -->
+
+
+  <!-- BEGIN: SearchModal (Buscador global de lo registrado) -->
+  <dialog class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-labelledby="searchTitle">
+    <div class="vhs-modal__window search-modal__window">
+      <header class="vhs-modal__titlebar">
+        <div class="vhs-modal__bar-brand">
+          <span class="vhs-modal__bar-icon" aria-hidden="true">■</span>
+          <span class="vhs-modal__bar-title" id="searchTitle">BITÁCORA FRIKI // BUSCADOR - ARCHIVO REGISTRADO</span>
+        </div>
+        <span class="vhs-modal__bar-lines" aria-hidden="true"></span>
+        <button class="vhs-modal__close" id="searchCloseBtn" type="button" aria-label="Cerrar buscador">✕</button>
+      </header>
+      <div class="search-modal__body">
+        <form class="search-modal__form" id="searchForm" role="search" novalidate>
+          <label class="search-modal__label" for="searchInput">Buscar en lo registrado</label>
+          <input class="search-modal__input" id="searchInput" type="search" name="q" placeholder="Título, autor, año, formato…" autocomplete="off" autocapitalize="off" spellcheck="false" aria-controls="searchResults">
+        </form>
+        <p class="search-modal__status" id="searchStatus" role="status" aria-live="polite"></p>
+        <ul class="search-modal__results" id="searchResults" aria-label="Resultados de la búsqueda"></ul>
+        <p class="search-modal__empty" id="searchEmpty" hidden></p>
+      </div>
+    </div>
+  </dialog>
+  <!-- END: SearchModal -->
+
+  <script src="cinemania.js" defer></script>
+  <script src="search.js" defer></script>
+</body>
+</html>

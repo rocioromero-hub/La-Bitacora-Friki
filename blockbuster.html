@@ -1,0 +1,745 @@
+<!DOCTYPE html><html class="dark" lang="es"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<link rel="icon" type="image/svg+xml" href="assets/favicon/retro-cassette.svg">
+<title>El Blockbuster | Bitácora Friki ★</title>
+<!-- Tailwind CSS v3 with Forms & Container Queries -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Local typography from styles.css -->
+<style id="retro-bookshelf-wood-textures">
+  /* Realistic 3D Retro Woodgrain Textures & Depth */
+  .wood-grain-frame {
+    background: 
+      linear-gradient(135deg, rgba(255,224,171,0.14) 0%, transparent 18%, rgba(0,0,0,0.72) 100%),
+      repeating-linear-gradient(90deg, #5a2a10 0px, #743918 14px, #3e1d0b 20px, #8a4a20 38px, #4a210d 46px, #6b3215 68px, #321607 76px),
+      linear-gradient(180deg, #6b3215 0%, #3b1909 48%, #1c0b04 100%);
+    box-shadow: 
+      inset 0 0 45px rgba(0,0,0,0.95),
+      inset 0 2px 4px rgba(255,180,120,0.2),
+      inset 0 -4px 8px rgba(0,0,0,0.85),
+      0 12px 40px rgba(0,0,0,0.9),
+      0 0 0 1px rgba(100,50,20,0.4);
+  }
+
+  .retro-cabinet-backwall {
+    background: 
+      linear-gradient(180deg, rgba(8, 4, 2, 0.88) 0%, rgba(18, 9, 4, 0.75) 40%, rgba(8, 4, 2, 0.92) 100%),
+      repeating-linear-gradient(90deg, #1b0c05 0px, #2a1409 60px, #170a04 62px, #32180b 120px, #1a0c05 122px);
+    background-size: 100% 100%, 124px 100%;
+  }
+
+  .wood-tier-shelf {
+    background: 
+      repeating-linear-gradient(90deg, rgba(255,197,128,0.08) 0 2px, transparent 2px 18px),
+      linear-gradient(180deg, #9a5424 0%, #743918 20%, #4a240c 58%, #251006 92%, #120703 100%);
+    border-top: 1px solid rgba(255, 200, 140, 0.45);
+    border-bottom: 2px solid #0e0502;
+    box-shadow: 
+      0 4px 12px rgba(0,0,0,0.95),
+      0 10px 24px rgba(0,0,0,0.85),
+      inset 0 1px 2px rgba(255,220,170,0.4);
+  }
+
+  .wood-shelf-depth-chamber {
+    background: 
+      linear-gradient(180deg, rgba(0,0,0,0.96) 0%, rgba(23,10,4,0.88) 24%, rgba(53,25,11,0.72) 72%, rgba(0,0,0,0.96) 100%),
+      repeating-linear-gradient(90deg, rgba(48,21,8,0.96) 0px, rgba(83,39,16,0.92) 58px, rgba(29,12,5,0.98) 62px);
+    box-shadow: 
+      inset 0 16px 28px rgba(0,0,0,0.98),
+      inset 0 -10px 18px rgba(0,0,0,0.92),
+      inset 12px 0 20px rgba(0,0,0,0.85),
+      inset -12px 0 20px rgba(0,0,0,0.85);
+  }
+
+  .vhs-shelf-surface {
+    background: linear-gradient(180deg, rgba(40,18,7,0.3) 0%, rgba(15,6,2,0.85) 60%, rgba(5,2,1,0.98) 100%);
+    border-bottom: 2px solid rgba(212,175,55,0.35);
+  }
+
+  .brass-rivet {
+    background: radial-gradient(circle at 35% 35%, #fff1b0 0%, #d4af37 45%, #8c6812 85%, #423005 100%);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.9), inset 0 1px 1px rgba(255,255,255,0.7), 0 0 6px rgba(212,175,55,0.4);
+  }
+
+  .brass-plaque-strip {
+    background: linear-gradient(180deg, #edd279 0%, #d4af37 35%, #9e7b16 75%, #6e540b 100%);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.8), inset 0 1px 1px rgba(255,255,255,0.6), inset 0 -1px 1px rgba(0,0,0,0.5);
+    text-shadow: 0 1px 2px rgba(0,0,0,0.8);
+  }
+</style>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        colors: {
+          space: "#070716",
+          "cyber-purple": "#4A2CFF",
+          "neon-cyan": "#00D4FF",
+          "neon-pink": "#FF3399",
+          "soft-white": "#F7F2FF",
+          "surface-dark": "#121221",
+          "surface-darker": "#0d0d1c",
+          "poolsuite-gray": "#dcd8cf",
+          "poolsuite-card": "#ece8df",
+          "poolsuite-dark": "#202028"
+        },
+        fontFamily: {
+          display: ['"Retro Lagoon"', 'cursive'],
+          sans: ['"Retron 2000"', 'monospace'],
+          mono: ['"Retron 2000"', 'monospace'],
+          pixel: ['"Retron 2000"', 'monospace'],
+          silkscreen: ['"Retron 2000"', 'monospace']
+        }
+      }
+    }
+  }
+</script>
+<style>
+  /* Deep Space Cosmic & CRT Scanlines */
+  body {
+    background-color: #070716;
+    background-image: 
+      radial-gradient(circle at 15% 20%, rgba(74, 44, 255, 0.22) 0%, transparent 40%),
+      radial-gradient(circle at 85% 75%, rgba(0, 212, 255, 0.16) 0%, transparent 45%),
+      radial-gradient(circle at 50% 50%, rgba(138, 43, 226, 0.08) 0%, transparent 60%),
+      radial-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 100% 100%, 28px 28px;
+    background-position: 0 0, 0 0, 0 0, 0 0;
+  }
+
+  /* Scanline Overlay */
+  .crt-scanlines {
+    background: linear-gradient(
+      rgba(18, 16, 38, 0) 50%, 
+      rgba(0, 0, 0, 0.35) 50%
+    );
+    background-size: 100% 4px;
+    pointer-events: none;
+  }
+
+  /* Retro Title Bar Lines */
+  .retro-titlebar-lines {
+    background: repeating-linear-gradient(
+      0deg,
+      #353545,
+      #353545 1px,
+      transparent 1px,
+      transparent 3px
+    );
+  }
+
+  .chrome-text {
+    background: linear-gradient(180deg, #FFFFFF 0%, #C8F0FF 35%, #00D4FF 60%, #4A2CFF 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 16px rgba(0, 212, 255, 0.55));
+  }
+
+  .neon-glow-cyan {
+    box-shadow: 0 0 20px rgba(0, 212, 255, 0.35), inset 0 0 10px rgba(0, 212, 255, 0.2);
+  }
+
+  .neon-glow-purple {
+    box-shadow: 0 0 25px rgba(74, 44, 255, 0.5);
+  }
+
+  /* Vertical spine text */
+  .vertical-rl {
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    transform: rotate(180deg);
+  }
+
+  /* Custom VHS Dock Physics & Styling */
+  .vhs-tape-spine {
+    transform-origin: bottom center;
+    transition: transform 0.18s cubic-bezier(0.2, 0.8, 0.3, 1), box-shadow 0.18s ease, filter 0.18s ease;
+    will-change: transform;
+  }
+
+  .vhs-tape-spine:hover {
+    z-index: 30 !important;
+  }
+
+  /* Poolsuite Modal Shadow & Bevel */
+  .poolsuite-window {
+    box-shadow: 8px 8px 0px 0px #04040a, 0 18px 45px rgba(0, 212, 255, 0.25), 0 0 0 2px #4A2CFF;
+  }
+
+  /* Custom Scrollbar for tapes shelf if needed */
+  .custom-scroll::-webkit-scrollbar {
+    height: 6px;
+  }
+  .custom-scroll::-webkit-scrollbar-track {
+    background: #0d0d1c;
+  }
+  .custom-scroll::-webkit-scrollbar-thumb {
+    background: #4A2CFF;
+    border-radius: 3px;
+  }
+</style>
+<style id="reference-shelf-layout">
+  #woodenCabinet {
+    height: 720px;
+    max-height: 720px;
+    gap: 6px;
+    padding: 24px 14px 22px;
+    border: 8px solid #4c210c;
+    border-radius: 10px;
+    box-shadow:
+      inset 0 0 45px rgba(0,0,0,0.92),
+      inset 0 0 0 2px rgba(255,186,110,0.22),
+      0 20px 48px rgba(0,0,0,0.95);
+  }
+
+  #woodenCabinet::before,
+  #woodenCabinet::after {
+    content: "";
+    position: absolute;
+    z-index: 20;
+    left: 0;
+    right: 0;
+    pointer-events: none;
+    background:
+      repeating-linear-gradient(90deg, rgba(255,194,125,0.14) 0 2px, transparent 2px 22px),
+      linear-gradient(180deg, #9b5525 0%, #52270f 52%, #251005 100%);
+    border-top: 1px solid rgba(255,202,144,0.42);
+    border-bottom: 2px solid #120703;
+  }
+
+  #woodenCabinet::before {
+    top: 0;
+    height: 18px;
+  }
+
+  #woodenCabinet::after {
+    bottom: 0;
+    height: 16px;
+  }
+
+  .vhs-shelf-row {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    align-items: end;
+    justify-items: center;
+    gap: 8px;
+    min-height: 116px;
+    padding: 8px 14px 6px;
+    border-top: 1px solid rgba(255,183,104,0.18);
+    border-bottom: 1px solid rgba(0,0,0,0.86);
+    position: relative;
+    z-index: 2;
+  }
+
+  .vhs-cover-card {
+    position: relative;
+    width: 82px;
+    height: 108px;
+    overflow: hidden;
+    border: 2px solid #d0ad67;
+    border-radius: 3px;
+    background-image:
+      linear-gradient(90deg, rgba(255,255,255,0.16), transparent 12%, transparent 88%, rgba(0,0,0,0.42)),
+      var(--cover);
+    background-position: center;
+    background-size: cover;
+    box-shadow:
+      0 6px 10px rgba(0, 0, 0, 0.92),
+      inset 0 0 0 2px rgba(255,244,206,0.14),
+      inset 0 0 14px rgba(0,0,0,0.35);
+    transition: transform 180ms ease, filter 180ms ease, border-color 180ms ease;
+  }
+
+  .vhs-cover-card::before {
+    content: "";
+    position: absolute;
+    z-index: 2;
+    top: 8px;
+    bottom: 8px;
+    left: 4px;
+    width: 6px;
+    background:
+      repeating-linear-gradient(0deg, rgba(255,255,255,0.42) 0 1px, transparent 1px 5px),
+      linear-gradient(180deg, #5f4d29 0%, #d1b06a 48%, #5f4d29 100%);
+    border: 1px solid rgba(255,246,194,0.72);
+    box-shadow: 2px 0 4px rgba(0,0,0,0.7);
+  }
+
+  .vhs-cover-card::after {
+    content: attr(data-label);
+    position: absolute;
+    left: 4px;
+    right: 4px;
+    bottom: 4px;
+    padding: 2px 3px;
+    overflow: hidden;
+    color: #fff;
+    background: linear-gradient(90deg, rgba(17,10,27,0.92), rgba(5,4,17,0.82));
+    border: 1px solid rgba(0, 212, 255, 0.55);
+    z-index: 3;
+    font-family: "Retron 2000", monospace;
+    font-size: 6px;
+    font-weight: 700;
+    line-height: 1.15;
+    text-align: center;
+    text-overflow: ellipsis;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .vhs-cover-card:hover,
+  .vhs-cover-card:focus-visible {
+    z-index: 5;
+    transform: translateY(-5px) scale(1.05);
+    border-color: #00d4ff;
+    filter: brightness(1.12) saturate(1.08);
+    outline: none;
+  }
+
+  .vhs-shelf-row + .wood-tier-shelf {
+    height: 14px;
+    position: relative;
+    z-index: 3;
+  }
+
+  @media (max-width: 900px) {
+    #woodenCabinet {
+      height: auto;
+      max-height: none;
+    }
+
+    .vhs-shelf-row {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      min-height: 132px;
+    }
+  }
+
+  @media (max-width: 620px) {
+    .vhs-shelf-row {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+      padding: 8px;
+    }
+
+    .vhs-cover-card {
+      width: 74px;
+      height: 102px;
+    }
+  }
+</style>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="page-blockbuster min-h-screen text-soft-white antialiased flex flex-col relative selection:bg-neon-cyan selection:text-space">
+<!-- Scanline Retro CRT Atmosphere Layer -->
+<div class="fixed inset-0 crt-scanlines z-50 pointer-events-none opacity-45"></div>
+<!-- Ambient Star Dust Glints -->
+<div class="absolute top-16 left-1/4 w-1.5 h-1.5 bg-neon-cyan rounded-full animate-ping opacity-60 pointer-events-none"></div>
+<div class="absolute top-1/3 right-1/4 w-1 h-1 bg-soft-white rounded-full animate-pulse opacity-75 pointer-events-none"></div>
+<div class="absolute top-2/3 left-1/6 w-2 h-2 bg-cyber-purple rounded-full blur-[1px] opacity-70 pointer-events-none"></div>
+<!-- BEGIN: MainHeader -->
+<header class="home-header">
+  <div class="home-header__inner">
+    <a class="brand" href="index.html#inicio" aria-label="Bitácora Friki - inicio">
+      <span class="brand__name">BITÁCORA FRIKI</span>
+    </a>
+
+    <nav class="main-nav" aria-label="Navegación principal">
+      <a class="main-nav__link" href="index.html">Inicio</a>
+      <a class="main-nav__link main-nav__link--active" href="blockbuster.html" aria-current="page">El Blockbuster</a>
+      <a class="main-nav__link" href="disquera.html">La Disquera</a>
+      <a class="main-nav__link" href="libroteca.html">La Libroteca</a>
+      <a class="main-nav__link" href="cinemania.html">Cinemanía</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="search-button" type="button" aria-label="Buscar" aria-haspopup="dialog" aria-controls="searchModal" title="Buscar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"/>
+          <path d="m16.5 16.5 4 4"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>
+<!-- END: MainHeader -->
+<!-- BEGIN: MainContent -->
+<main class="flex-1 max-w-7xl w-full mx-auto px-6 py-4 flex flex-col justify-between relative overflow-hidden" data-purpose="bookshelf-scene">
+<!-- Shelf Section Header: Title & Action -->
+<section class="mb-2 shrink-0 z-10" data-purpose="section-title"><div class="flex flex-wrap items-center justify-between gap-3 w-full">
+<div class="flex items-center gap-3">
+<h1 class="font-display text-3xl sm:text-4xl font-black uppercase tracking-tight drop-shadow-[0_2px_12px_rgba(0,212,255,0.45)] text-soft-white" style="font-weight: 900; letter-spacing: 0.05em; text-transform: uppercase;">
+      EL BLOCKBUSTER
+    </h1>
+
+</div>
+<div class="flex items-center gap-3">
+
+<button id="registerTapeBtn" aria-haspopup="dialog" aria-controls="vhsModal" class="inline-flex items-center gap-2 px-3 py-1.5 bg-gradient-to-r from-surface-darker to-[#1a1538] border text-neon-cyan hover:text-soft-white hover:border-neon-cyan hover:shadow-[0_0_20px_rgba(0,212,255,0.6)] active:translate-y-0.5 font-mono text-[11px] font-bold uppercase tracking-widest transition-all cursor-pointer rounded border-cyber-purple" type="button">
+<span class="w-3.5 h-3.5 rounded bg-neon-cyan/20 border border-neon-cyan flex items-center justify-center font-bold text-[10px] text-neon-cyan leading-none">+</span>
+<span>REGISTRAR CINTA</span>
+</button>
+</div>
+</div></section>
+<!-- BEGIN: Reference VHS Shelf -->
+<div class="relative w-full flex-1 flex flex-col justify-end mt-1 pt-1 pb-1" data-purpose="reference-vhs-shelf">
+  <div class="relative w-full rounded-md border-4 border-[#381a0b] wood-grain-frame flex flex-col overflow-hidden select-none retro-cabinet-backwall shadow-[0_20px_50px_rgba(0,0,0,0.95)]" id="woodenCabinet">
+    <div class="vhs-shelf-row wood-shelf-depth-chamber">
+    </div>
+    <div class="w-full wood-tier-shelf"></div>
+
+    <div class="vhs-shelf-row wood-shelf-depth-chamber">
+    </div>
+    <div class="w-full wood-tier-shelf"></div>
+
+    <div class="vhs-shelf-row wood-shelf-depth-chamber">
+    </div>
+    <div class="w-full wood-tier-shelf"></div>
+
+    <div class="vhs-shelf-row wood-shelf-depth-chamber">
+    </div>
+    <div class="w-full wood-tier-shelf"></div>
+
+    <div class="vhs-shelf-row wood-shelf-depth-chamber">
+    </div>
+    <div class="w-full wood-tier-shelf"></div>
+    <p class="vhs-empty-shelf">La estantería está vacía. Pulsa «REGISTRAR CINTA» para añadir tu primera cinta.</p>
+  </div>
+  <div class="w-full h-2.5 bg-gradient-to-r from-neon-cyan via-cyber-purple to-neon-pink mt-1 rounded-full opacity-70 shadow-[0_0_12px_rgba(0,212,255,0.6)]"></div>
+</div>
+<!-- END: Reference VHS Shelf -->
+
+<!-- BEGIN: BookshelfContainer (Legacy, hidden) -->
+<div class="hidden relative w-full flex-1 flex flex-col justify-end mt-1 pt-1 pb-1" data-purpose="wooden-bookshelf-structure" style="display:none">
+<!-- Massive Realistic 3D Retro Wooden Shelf Cabinet matching reference image -->
+<div class="relative w-full rounded-md border-4 border-[#381a0b] wood-grain-frame p-2.5 sm:p-3 flex flex-col gap-2 overflow-hidden select-none retro-cabinet-backwall shadow-[0_20px_50px_rgba(0,0,0,0.95)]" id="woodenCabinetLegacy"></div>
+</div>
+<!-- END: BookshelfContainer -->
+</main>
+<!-- END: MainContent -->
+<!-- BEGIN: MainFooter -->
+<footer class="w-full border-t bg-[#070716] py-2 px-6 select-none shrink-0 border-cyber-purple" data-purpose="wireframe-footer-meta">
+
+</footer>
+<!-- END: MainFooter -->
+<!-- BEGIN: VhsModalDialog (Poolsuite Guestbook Pop-up: ficha y registro de cinta) -->
+<dialog class="vhs-modal" id="vhsModal" role="dialog" aria-modal="true" aria-labelledby="vhsModalHeading" data-vhs-mode="detail">
+  <div class="vhs-modal__window">
+    <header class="vhs-modal__titlebar">
+      <div class="vhs-modal__bar-brand">
+        <span class="vhs-modal__bar-icon" aria-hidden="true">■</span>
+        <span class="vhs-modal__bar-title" id="vhsModalBarTitle">BLOCKBUSTER // FICHA GUESTBOOK - ARCHIVO VHS &amp; BIG-BOX</span>
+      </div>
+      <span class="vhs-modal__bar-lines" aria-hidden="true"></span>
+      <button class="vhs-modal__close" id="vhsModalCloseBtn" type="button" aria-label="Cerrar ventana">✕</button>
+    </header>
+
+    <div class="vhs-modal__body">
+      <aside class="vhs-modal__preview" aria-label="Portada y acciones de la cinta">
+        <div class="vhs-modal__cover-frame">
+          <div class="vhs-modal__cover-top">
+            <span class="vhs-modal__tape-id" id="vhsModalTapeId">[ TAPE #— ]</span>
+            <span class="vhs-modal__format-pill" id="vhsModalFormat">FORMATO</span>
+          </div>
+          <div class="vhs-modal__cover-media">
+            <img class="vhs-modal__cover-image" id="vhsModalCover" alt="" hidden>
+            <span class="vhs-modal__cover-placeholder" id="vhsModalCoverPlaceholder">PORTADA NO DISPONIBLE</span>
+          </div>
+          <div class="vhs-modal__cover-foot">
+            <span class="vhs-modal__distributor" id="vhsModalDistributor">DISTRIBUIDORA</span>
+            <span class="vhs-modal__duration" id="vhsModalDuration">DURACIÓN</span>
+          </div>
+        </div>
+
+        <div class="vhs-modal__actions">
+          <button class="vhs-modal__action vhs-modal__action--link" id="vhsModalLinkBtn" type="button" aria-expanded="false" aria-controls="vhsLinkPanel">
+            <span class="vhs-modal__action-mark" aria-hidden="true">+</span>
+            <span class="vhs-modal__action-label">AÑADIR LINK</span>
+          </button>
+        </div>
+
+        <div class="vhs-modal__link-panel" id="vhsLinkPanel" hidden>
+          <label class="vhs-form__label" for="vhsLinkInput" id="vhsLinkLabel">Enlace externo (opcional)</label>
+          <input class="vhs-form__control" id="vhsLinkInput" name="link" form="vhsRegisterForm" type="url" inputmode="url" maxlength="500" autocomplete="off" placeholder="https://…" aria-describedby="vhsLinkError">
+          <p class="vhs-form__error" id="vhsLinkError" hidden></p>
+          <div class="vhs-modal__link-actions" id="vhsLinkActions">
+            <button class="vhs-modal__mini-button" id="vhsLinkSaveBtn" type="button">GUARDAR LINK</button>
+            <button class="vhs-modal__mini-button vhs-modal__mini-button--ghost" id="vhsLinkCancelBtn" type="button">CANCELAR</button>
+          </div>
+        </div>
+      </aside>
+
+      <section class="vhs-modal__content">
+        <h2 class="vhs-modal__heading" id="vhsModalHeading">FICHA DE CINTA</h2>
+        <p class="vhs-modal__meta" id="vhsModalMeta"></p>
+
+        <div class="vhs-modal__rating" id="vhsModalRating">
+          <span class="vhs-modal__stars" id="vhsModalStars" role="img" aria-label="Valoración: 0.0 de 5">
+            <span class="vhs-modal__star" data-vhs-star aria-hidden="true">★</span>
+            <span class="vhs-modal__star" data-vhs-star aria-hidden="true">★</span>
+            <span class="vhs-modal__star" data-vhs-star aria-hidden="true">★</span>
+            <span class="vhs-modal__star" data-vhs-star aria-hidden="true">★</span>
+            <span class="vhs-modal__star" data-vhs-star aria-hidden="true">★</span>
+          </span>
+          <span class="vhs-modal__score" id="vhsModalScore">0.0 / 5.0</span>
+        </div>
+
+        <div class="vhs-modal__detail" id="vhsModalDetail" data-vhs-view="detail">
+          <h3 class="vhs-modal__label">[SINOPSIS OFICIAL &amp; NOTAS DE PRODUCCIÓN]</h3>
+          <p class="vhs-modal__synopsis" id="vhsModalSynopsis"></p>
+          <blockquote class="vhs-modal__note">
+            <p class="vhs-modal__review" id="vhsModalReview"></p>
+          </blockquote>
+          <a class="vhs-modal__external-link" id="vhsModalExternalLink" href="#" target="_blank" rel="noopener noreferrer" hidden>VER ENLACE EXTERNO ↗</a>
+        </div>
+
+        <form class="vhs-form" id="vhsRegisterForm" data-vhs-view="register" novalidate hidden>
+          <p class="vhs-form__hint" id="vhsFormHint">Los campos marcados con * son obligatorios. La portada y el enlace externo son opcionales.</p>
+          <p class="vhs-form__summary" id="vhsFormSummary" role="alert" tabindex="-1" hidden></p>
+
+          <div class="vhs-form__grid">
+            <div class="vhs-form__field vhs-form__field--full">
+              <label class="vhs-form__label" for="vhsFormTitle">Título de la cinta <span class="vhs-form__required" aria-hidden="true">*</span></label>
+              <input class="vhs-form__control" id="vhsFormTitle" name="title" type="text" minlength="2" maxlength="80" autocomplete="off" placeholder="Ej.: Blade Runner" required aria-describedby="vhsFormTitleError">
+              <p class="vhs-form__error" id="vhsFormTitleError" hidden></p>
+            </div>
+
+            <div class="vhs-form__field">
+              <label class="vhs-form__label" for="vhsFormDirector">Director/a <span class="vhs-form__required" aria-hidden="true">*</span></label>
+              <input class="vhs-form__control" id="vhsFormDirector" name="director" type="text" minlength="2" maxlength="80" autocomplete="off" placeholder="Ej.: Ridley Scott" required aria-describedby="vhsFormDirectorError">
+              <p class="vhs-form__error" id="vhsFormDirectorError" hidden></p>
+            </div>
+
+            <div class="vhs-form__field">
+              <label class="vhs-form__label" for="vhsFormYear">Año <span class="vhs-form__required" aria-hidden="true">*</span></label>
+              <input class="vhs-form__control" id="vhsFormYear" name="year" type="number" min="1888" max="2026" step="1" inputmode="numeric" placeholder="Ej.: 1982" required aria-describedby="vhsFormYearError">
+              <p class="vhs-form__error" id="vhsFormYearError" hidden></p>
+            </div>
+
+            <div class="vhs-form__field">
+              <label class="vhs-form__label" for="vhsFormDistributor">Distribuidora <span class="vhs-form__required" aria-hidden="true">*</span></label>
+              <input class="vhs-form__control" id="vhsFormDistributor" name="distributor" type="text" minlength="2" maxlength="80" autocomplete="off" placeholder="Ej.: Warner Home Video" required aria-describedby="vhsFormDistributorError">
+              <p class="vhs-form__error" id="vhsFormDistributorError" hidden></p>
+            </div>
+
+            <div class="vhs-form__field">
+              <label class="vhs-form__label" for="vhsFormDuration">Duración (minutos) <span class="vhs-form__required" aria-hidden="true">*</span></label>
+              <div class="vhs-form__input-group">
+                <input class="vhs-form__control" id="vhsFormDuration" name="duration" type="number" min="1" max="999" step="1" inputmode="numeric" placeholder="Ej.: 117" required aria-describedby="vhsFormDurationError">
+                <span class="vhs-form__suffix" aria-hidden="true">MIN</span>
+              </div>
+              <p class="vhs-form__error" id="vhsFormDurationError" hidden></p>
+            </div>
+
+            <div class="vhs-form__field">
+              <label class="vhs-form__label" for="vhsFormFormat">Formato <span class="vhs-form__required" aria-hidden="true">*</span></label>
+              <select class="vhs-form__control" id="vhsFormFormat" name="format" required aria-describedby="vhsFormFormatError">
+                <option value="VHS HI-FI STEREO" selected>VHS HI-FI STEREO</option>
+                <option value="VHS T-120">VHS T-120</option>
+                <option value="VHS T-160">VHS T-160</option>
+                <option value="VHS CLAMSHELL">VHS CLAMSHELL</option>
+                <option value="BIG BOX COLECCIONISTA">BIG BOX COLECCIONISTA</option>
+                <option value="BETAMAX">BETAMAX</option>
+                <option value="DVD">DVD</option>
+                <option value="BLU-RAY">BLU-RAY</option>
+                <option value="4K UHD">4K UHD</option>
+                <option value="STREAMING">STREAMING</option>
+              </select>
+              <p class="vhs-form__error" id="vhsFormFormatError" hidden></p>
+            </div>
+
+            <div class="vhs-form__field">
+              <label class="vhs-form__label" for="vhsFormScore">Valoración <span class="vhs-form__required" aria-hidden="true">*</span></label>
+              <div class="vhs-form__score">
+                <input class="vhs-form__range" id="vhsFormScore" name="score" type="range" min="1" max="5" step="0.1" value="5" required aria-describedby="vhsFormScoreError">
+                <output class="vhs-form__score-output" id="vhsFormScoreOutput" for="vhsFormScore">5.0 / 5.0</output>
+              </div>
+              <p class="vhs-form__error" id="vhsFormScoreError" hidden></p>
+            </div>
+
+            <div class="vhs-form__field vhs-form__field--full">
+              <label class="vhs-form__label" for="vhsFormSynopsis">Sinopsis <span class="vhs-form__required" aria-hidden="true">*</span></label>
+              <textarea class="vhs-form__control" id="vhsFormSynopsis" name="synopsis" rows="3" maxlength="320" placeholder="Breve sinopsis de la cinta…" required aria-describedby="vhsFormSynopsisError"></textarea>
+              <p class="vhs-form__error" id="vhsFormSynopsisError" hidden></p>
+            </div>
+
+            <div class="vhs-form__field vhs-form__field--full">
+              <label class="vhs-form__label" for="vhsFormReview">Reseña / nota de guestbook <span class="vhs-form__required" aria-hidden="true">*</span></label>
+              <textarea class="vhs-form__control vhs-form__control--note" id="vhsFormReview" name="review" rows="2" maxlength="240" placeholder="¿Qué recuerdo te deja esta cinta?" required aria-describedby="vhsFormReviewError"></textarea>
+              <p class="vhs-form__error" id="vhsFormReviewError" hidden></p>
+            </div>
+
+            <div class="vhs-form__field vhs-form__field--full">
+              <label class="vhs-form__label" for="vhsFormCoverUrl">Portada URL (opcional)</label>
+              <input class="vhs-form__control" id="vhsFormCoverUrl" name="coverUrl" type="url" inputmode="url" maxlength="500" autocomplete="off" placeholder="https://…/caratula.jpg" aria-describedby="vhsFormCoverUrlError">
+              <p class="vhs-form__error" id="vhsFormCoverUrlError" hidden></p>
+            </div>
+          </div>
+          <div class="vhs-form__actions">
+            <button class="vhs-form__submit" id="vhsFormSubmit" type="submit">GUARDAR CINTA</button>
+            <button class="vhs-form__cancel" id="vhsFormCancel" type="button">CANCELAR</button>
+          </div>
+        </form>
+      </section>
+    </div>
+    <p class="vhs-sr-only" id="vhsModalStatus" role="status" aria-live="polite" aria-atomic="true"></p>
+  </div>
+</dialog>
+<p class="vhs-sr-only" id="vhsAppStatus" role="status" aria-live="polite" aria-atomic="true"></p>
+<!-- END: VhsModalDialog -->
+<!-- BEGIN: SearchModal (Buscador global de lo registrado) -->
+<dialog class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-labelledby="searchTitle">
+  <div class="vhs-modal__window search-modal__window">
+    <header class="vhs-modal__titlebar">
+      <div class="vhs-modal__bar-brand">
+        <span class="vhs-modal__bar-icon" aria-hidden="true">■</span>
+        <span class="vhs-modal__bar-title" id="searchTitle">BITÁCORA FRIKI // BUSCADOR - ARCHIVO REGISTRADO</span>
+      </div>
+      <span class="vhs-modal__bar-lines" aria-hidden="true"></span>
+      <button class="vhs-modal__close" id="searchCloseBtn" type="button" aria-label="Cerrar buscador">✕</button>
+    </header>
+    <div class="search-modal__body">
+      <form class="search-modal__form" id="searchForm" role="search" novalidate>
+        <label class="search-modal__label" for="searchInput">Buscar en lo registrado</label>
+        <input class="search-modal__input" id="searchInput" type="search" name="q" placeholder="Título, autor, año, formato…" autocomplete="off" autocapitalize="off" spellcheck="false" aria-controls="searchResults">
+      </form>
+      <p class="search-modal__status" id="searchStatus" role="status" aria-live="polite"></p>
+      <ul class="search-modal__results" id="searchResults" aria-label="Resultados de la búsqueda"></ul>
+      <p class="search-modal__empty" id="searchEmpty" hidden></p>
+    </div>
+  </div>
+</dialog>
+<!-- END: SearchModal -->
+<!-- JAVASCRIPT: Interactivity (Fisheye curve physics + Dynamic Modal Update) -->
+<script>
+  (() => {
+    'use strict';
+
+    const OFFICIAL_COVER_URLS = Object.freeze({
+      'flight simulator': 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1250410/header.jpg?t=1795547411',
+      'blade runner': 'https://media.themoviedb.org/t/p/w500/pBA2J6iQMiP5Zd4ewMKdOWfq1HV.jpg',
+      'the matrix': 'https://media.themoviedb.org/t/p/w500/8rT9kG2EYkZpJmYCuTJNnPDEube.jpg',
+      'alien': 'https://media.themoviedb.org/t/p/w500/pZ9cAe5FxexJjpCaeiETbXzz3Fs.jpg',
+      'twin peaks': 'https://media.themoviedb.org/t/p/w500/lA9CNSdo50iQPZ8A2fyVpMvJZAf.jpg',
+      'pulp fiction': 'https://media.themoviedb.org/t/p/w500/hNcQAuquJxTxl2fJFs1R42DrWcf.jpg',
+      'evangelion': 'https://media.themoviedb.org/t/p/w500/ts7ibU6rdTacYh4VntxvqIujvsS.jpg',
+      'terminator 2': 'https://media.themoviedb.org/t/p/w500/10xtoK2SFv6ADIeWxr3mcrjko72.jpg',
+      '2001 odisea del espacio': 'https://media.themoviedb.org/t/p/w500/pGabanxaE2YvN4jhZuSN3oXO0mi.jpg',
+      'akira': 'https://media.themoviedb.org/t/p/w500/2WvrGAnKtHrb20nHLd38RyhIj0Q.jpg',
+      'regreso al futuro': 'https://media.themoviedb.org/t/p/w500/ntKTiz7tp8xath8qdZLvn0eY5oy.jpg',
+      'jurassic park': 'https://media.themoviedb.org/t/p/w500/1r8TWaAExHbFRzyqT3Vcbq1XZQb.jpg',
+      'the thing': 'https://media.themoviedb.org/t/p/w500/5hkM27bPdkgQli5g5zR5pp9bkNZ.jpg',
+      'ghostbusters': 'https://media.themoviedb.org/t/p/w500/7eZUL4fvjVkmNPbD8IxQT4X9emt.jpg'
+    });
+
+    const ALLOWED_COVER_HOSTS = new Set([
+      'media.themoviedb.org',
+      'shared.fastly.steamstatic.com'
+    ]);
+
+    const normalizeTitle = (title) => title
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .trim()
+      .toLowerCase()
+      .replace(/\s+/g, ' ');
+
+    const resolveCoverUrl = (title) => {
+      if (typeof title !== 'string' || title.trim() === '') {
+        return null;
+      }
+
+      return OFFICIAL_COVER_URLS[normalizeTitle(title)] || null;
+    };
+
+    const markCoverUnavailable = (tape, title) => {
+      tape.dataset.coverStatus = 'unavailable';
+      tape.style.removeProperty('--cover');
+      tape.setAttribute('aria-label', `${title} — carátula no disponible`);
+    };
+
+    const applyCoverToTape = async (tape, title) => {
+      if (!(tape instanceof HTMLElement) || typeof title !== 'string' || title.trim() === '') {
+        console.error('No se puede aplicar una carátula sin una cinta válida y un título.');
+        return false;
+      }
+
+      const coverUrl = resolveCoverUrl(title);
+      if (!coverUrl) {
+        markCoverUnavailable(tape, title);
+        console.warn(`No hay una carátula oficial aprobada para "${title}".`);
+        return false;
+      }
+
+      let parsedUrl;
+      try {
+        parsedUrl = new URL(coverUrl);
+      } catch (error) {
+        markCoverUnavailable(tape, title);
+        console.error(`URL de carátula inválida para "${title}".`, error);
+        return false;
+      }
+
+      if (parsedUrl.protocol !== 'https:' || !ALLOWED_COVER_HOSTS.has(parsedUrl.hostname)) {
+        markCoverUnavailable(tape, title);
+        console.error(`Host de carátula no permitido para "${title}".`);
+        return false;
+      }
+
+      tape.dataset.coverStatus = 'loading';
+
+      return new Promise((resolve) => {
+        const coverImage = new Image();
+        coverImage.onload = () => {
+          tape.style.setProperty('--cover', `url("${coverUrl}")`);
+          tape.dataset.coverStatus = 'resolved';
+          tape.setAttribute('aria-label', title);
+          resolve(true);
+        };
+        coverImage.onerror = () => {
+          markCoverUnavailable(tape, title);
+          console.error(`No se pudo cargar la carátula oficial de "${title}".`);
+          resolve(false);
+        };
+        coverImage.src = coverUrl;
+      });
+    };
+
+    window.BitacoraFrikiCovers = Object.freeze({
+      resolveCoverUrl,
+      applyCoverToTape
+    });
+
+    const applyRegisteredCovers = () => {
+      const cabinet = document.getElementById('woodenCabinet');
+      if (!cabinet) {
+        console.error('No se encontró la estantería activa.');
+        return;
+      }
+
+      const tapes = Array.from(cabinet.querySelectorAll('.vhs-cover-card'));
+      tapes.forEach((tape) => {
+        const title = tape.getAttribute('aria-label') || tape.dataset.label;
+        applyCoverToTape(tape, title).catch((error) => {
+          markCoverUnavailable(tape, title);
+          console.error(`Error al aplicar la carátula de "${title}".`, error);
+        });
+      });
+    };
+
+    document.addEventListener('DOMContentLoaded', applyRegisteredCovers);
+  })();
+</script>
+
+
+
+
+
+
+
+
+
+
+<script src="blockbuster.js" defer></script>
+<script src="search.js" defer></script>
+</body></html>

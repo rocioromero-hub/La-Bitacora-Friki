@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" width="600" height="900" role="img" aria-label="Portada de Thriller">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1a0505"/>
+      <stop offset="1" stop-color="#080101"/>
+    </linearGradient>
+    <clipPath id="sleeve"><rect x="40" y="40" width="520" height="520" rx="4"/></clipPath>
+  </defs>
+  <rect width="600" height="900" fill="url(#bg)"/>
+  <rect x="40" y="40" width="520" height="520" rx="4" fill="#05050a" opacity="0.55"/>
+  <g clip-path="url(#sleeve)">
+  <circle cx="300" cy="300" r="196" fill="none" stroke="#ff3b3b" stroke-width="2" opacity="0.5"/>
+  <circle cx="300" cy="300" r="168" fill="none" stroke="#ff3b3b" stroke-width="1.5" opacity="0.35"/>
+  <circle cx="300" cy="300" r="140" fill="none" stroke="#ff3b3b" stroke-width="1.5" opacity="0.3"/>
+  <circle cx="300" cy="300" r="112" fill="none" stroke="#ff3b3b" stroke-width="1.5" opacity="0.25"/>
+  <circle cx="300" cy="300" r="76" fill="#ff3b3b" opacity="0.16"/>
+  <circle cx="300" cy="300" r="76" fill="none" stroke="#ff3b3b" stroke-width="2"/>
+  <circle cx="300" cy="300" r="8" fill="#ff3b3b"/>
+  </g>
+  <rect x="40" y="40" width="520" height="520" rx="4" fill="none" stroke="#ff3b3b" stroke-width="2" opacity="0.55"/>
+  <line x1="40" y1="600" x2="560" y2="600" stroke="#ff3b3b" stroke-width="2" opacity="0.55"/>
+  <text x="96" y="700" fill="#f7f2ff" font-family="'Arial Black', Impact, sans-serif" font-size="46" font-weight="900" letter-spacing="1">THRILLER</text>
+
+  <text x="96" y="806" fill="#f7f2ff" font-family="Arial, Helvetica, sans-serif" font-size="22" letter-spacing="2">MICHAEL JACKSON</text>
+  <text x="96" y="846" fill="#ff3b3b" font-family="Arial, Helvetica, sans-serif" font-size="13" letter-spacing="3">1982 · VINILO LP</text>
+  <text x="552" y="846" text-anchor="end" fill="#ff3b3b" font-family="Arial, Helvetica, sans-serif" font-size="12" letter-spacing="2">EPIC</text>
+</svg>

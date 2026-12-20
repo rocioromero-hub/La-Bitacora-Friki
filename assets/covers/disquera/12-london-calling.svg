@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" width="600" height="900" role="img" aria-label="Portada de London Calling">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1a0a05"/>
+      <stop offset="1" stop-color="#080301"/>
+    </linearGradient>
+    <clipPath id="sleeve"><rect x="40" y="40" width="520" height="520" rx="4"/></clipPath>
+  </defs>
+  <rect width="600" height="900" fill="url(#bg)"/>
+  <rect x="40" y="40" width="520" height="520" rx="4" fill="#05050a" opacity="0.55"/>
+  <g clip-path="url(#sleeve)">
+  <polyline points="120,460 120,360 170,360 170,300 220,300 220,390 270,390 270,250 330,250 330,340 380,340 380,280 430,280 430,410 480,410 480,330 480,460" fill="none" stroke="#f87171" stroke-width="3" opacity="0.8"/>
+  <line x1="110" y1="460" x2="490" y2="460" stroke="#f87171" stroke-width="3"/>
+  <circle cx="300" cy="190" r="34" fill="none" stroke="#f87171" stroke-width="2" opacity="0.6"/>
+  </g>
+  <rect x="40" y="40" width="520" height="520" rx="4" fill="none" stroke="#f87171" stroke-width="2" opacity="0.55"/>
+  <line x1="40" y1="600" x2="560" y2="600" stroke="#f87171" stroke-width="2" opacity="0.55"/>
+  <text x="96" y="670" fill="#f7f2ff" font-family="'Arial Black', Impact, sans-serif" font-size="46" font-weight="900" letter-spacing="1">LONDON</text>
+  <text x="96" y="724" fill="#f7f2ff" font-family="'Arial Black', Impact, sans-serif" font-size="46" font-weight="900" letter-spacing="1">CALLING</text>
+
+  <text x="96" y="806" fill="#f7f2ff" font-family="Arial, Helvetica, sans-serif" font-size="22" letter-spacing="2">THE CLASH</text>
+  <text x="96" y="846" fill="#f87171" font-family="Arial, Helvetica, sans-serif" font-size="13" letter-spacing="3">1979 · BOX SET</text>
+  <text x="552" y="846" text-anchor="end" fill="#f87171" font-family="Arial, Helvetica, sans-serif" font-size="12" letter-spacing="2">CBS</text>
+</svg>

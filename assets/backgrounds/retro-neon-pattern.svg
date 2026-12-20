@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="holo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#00d9ff" stop-opacity=".34"/>
+      <stop offset=".46" stop-color="#4f3cff" stop-opacity=".22"/>
+      <stop offset=".72" stop-color="#ff2ca8" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#a438ff" stop-opacity=".16"/>
+    </linearGradient>
+    <filter id="glow" x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur stdDeviation="2"/>
+    </filter>
+  </defs>
+
+  <g fill="none" stroke="url(#holo)" stroke-width="1">
+    <path d="M0 64h256M0 128h256M0 192h256"/>
+    <path d="M64 0v256M128 0v256M192 0v256"/>
+    <path d="M0 256 256 0M-64 192 192-64M64 320 320 64"/>
+  </g>
+
+  <g fill="#00d9ff" opacity=".42">
+    <circle cx="28" cy="33" r="1.2"/>
+    <circle cx="173" cy="24" r=".8"/>
+    <circle cx="233" cy="83" r="1"/>
+    <circle cx="91" cy="146" r=".8"/>
+    <circle cx="224" cy="211" r="1.2"/>
+    <circle cx="52" cy="224" r=".8"/>
+  </g>
+
+  <g fill="#ff2ca8" opacity=".34">
+    <circle cx="112" cy="54" r=".9"/>
+    <circle cx="202" cy="130" r="1.1"/>
+    <circle cx="39" cy="174" r=".8"/>
+    <circle cx="145" cy="238" r=".9"/>
+  </g>
+
+  <g fill="#f7f4ff" opacity=".58" filter="url(#glow)">
+    <path d="m74 25 2.2 5.8 5.8 2.2-5.8 2.2-2.2 5.8-2.2-5.8-5.8-2.2 5.8-2.2z"/>
+    <path d="m213 170 1.6 4.4 4.4 1.6-4.4 1.6-1.6 4.4-1.6-4.4-4.4-1.6 4.4-1.6z"/>
+  </g>
+
+  <g fill="none" stroke="#a438ff" stroke-width=".8" opacity=".28">
+    <path d="M17 88h26M30 75v26"/>
+    <path d="M161 70h22M172 59v22"/>
+    <path d="M91 203h18M100 194v18"/>
+  </g>
+</svg>

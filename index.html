@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bitácora Friki - Archivo Retro Neón</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon/retro-cassette.svg">
+</head>
+<body>
+  <header class="home-header">
+    <div class="home-header__inner">
+      <a class="brand" href="#inicio" aria-label="Bitácora Friki - inicio">
+        <span class="brand__name">BITÁCORA FRIKI</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navegación principal">
+        <a class="main-nav__link main-nav__link--active" href="#inicio" aria-current="page">Inicio</a>
+        <a class="main-nav__link" href="blockbuster.html">El Blockbuster</a>
+        <a class="main-nav__link" href="disquera.html">La Disquera</a>
+        <a class="main-nav__link" href="libroteca.html">La Libroteca</a>
+        <a class="main-nav__link" href="cinemania.html">Cinemanía</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="search-button" type="button" aria-label="Buscar" aria-haspopup="dialog" aria-controls="searchModal" title="Buscar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="m16.5 16.5 4 4"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="home-hero" id="inicio">
+    <span class="space-star space-star--one" aria-hidden="true"></span>
+    <span class="space-star space-star--two" aria-hidden="true"></span>
+    <span class="space-star space-star--three" aria-hidden="true"></span>
+    <span class="space-star space-star--four" aria-hidden="true"></span>
+    <span class="space-star space-star--five" aria-hidden="true"></span>
+
+    <section class="hero-intro" aria-labelledby="hero-title">
+      <div class="hero-title-row">
+        <h1 class="hero-title" id="hero-title">Bitácora Friki</h1>
+      </div>
+      <p class="hero-subtitle">
+        <span></span> Tus películas <span>·</span> Tus discos <span>·</span> Tus libros <span>·</span> Tus recuerdos <span></span>
+      </p>
+    </section>
+
+    <section class="showcase" aria-label="Categorías principales">
+      <div class="category-grid">
+        <article class="category-card" id="blockbuster">
+          <a class="category-card__link" href="blockbuster.html">
+            <div class="category-card__visual">
+              <img src="assets/retro-icons/blockbuster-vhs.svg" alt="Cinta VHS retro neón">
+            </div>
+            <h2 class="category-card__title">El Blockbuster</h2>
+            <p class="category-card__caption">Películas &amp; Series</p>
+          </a>
+        </article>
+
+        <article class="category-card" id="disquera">
+          <a class="category-card__link" href="disquera.html">
+            <div class="category-card__visual">
+              <img src="assets/retro-icons/disquera-vinyl.svg" alt="Disco de vinilo y casete retro neón">
+            </div>
+            <h2 class="category-card__title">La Disquera</h2>
+            <p class="category-card__caption">Discos &amp; Música</p>
+          </a>
+        </article>
+
+        <article class="category-card" id="libroteca">
+          <a class="category-card__link" href="libroteca.html">
+            <div class="category-card__visual">
+              <img src="assets/retro-icons/libroteca-books.svg" alt="Libros apilados retro neón">
+            </div>
+            <h2 class="category-card__title">La Libroteca</h2>
+            <p class="category-card__caption">Libros &amp; Lecturas</p>
+          </a>
+        </article>
+
+        <article class="category-card" id="cinemania">
+          <a class="category-card__link" href="cinemania.html">
+            <div class="category-card__visual">
+              <img src="assets/retro-icons/cinemania-tv.svg" alt="Televisor CRT retro neón">
+            </div>
+            <h2 class="category-card__title">Cinemanía</h2>
+            <p class="category-card__caption">Vídeos &amp; Playlist</p>
+          </a>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- BEGIN: WelcomeModal (Aviso de bienvenida en cada visita) -->
+  <dialog class="welcome-modal" id="welcomeModal" role="dialog" aria-modal="true" aria-labelledby="welcomeBarTitle" aria-describedby="welcomeText">
+    <div class="vhs-modal__window welcome-modal__window">
+      <header class="vhs-modal__titlebar">
+        <div class="vhs-modal__bar-brand">
+          <span class="vhs-modal__bar-icon" aria-hidden="true">■</span>
+          <span class="vhs-modal__bar-title" id="welcomeBarTitle">BITÁCORA FRIKI // AVISO DE BIENVENIDA</span>
+        </div>
+        <span class="vhs-modal__bar-lines" aria-hidden="true"></span>
+        <button class="vhs-modal__close" id="welcomeCloseBtn" type="button" aria-label="Cerrar aviso de bienvenida">✕</button>
+      </header>
+      <div class="welcome-modal__body">
+        <p class="welcome-modal__text" id="welcomeText"><strong class="welcome-modal__lead">¡Bienvenido a La Bitácora Friki!</strong> Una comunidad donde puedes guardar, reseñar y explorar las opiniones de otras personas con tus mismos gustos, todo en un mismo lugar.</p>
+        <button class="welcome-modal__accept" id="welcomeAcceptBtn" type="button">ENTRAR A LA BITÁCORA</button>
+      </div>
+    </div>
+  </dialog>
+  <!-- END: WelcomeModal -->
+  <!-- BEGIN: SearchModal (Buscador global de lo registrado) -->
+  <dialog class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-labelledby="searchTitle">
+    <div class="vhs-modal__window search-modal__window">
+      <header class="vhs-modal__titlebar">
+        <div class="vhs-modal__bar-brand">
+          <span class="vhs-modal__bar-icon" aria-hidden="true">■</span>
+          <span class="vhs-modal__bar-title" id="searchTitle">BITÁCORA FRIKI // BUSCADOR - ARCHIVO REGISTRADO</span>
+        </div>
+        <span class="vhs-modal__bar-lines" aria-hidden="true"></span>
+        <button class="vhs-modal__close" id="searchCloseBtn" type="button" aria-label="Cerrar buscador">✕</button>
+      </header>
+      <div class="search-modal__body">
+        <form class="search-modal__form" id="searchForm" role="search" novalidate>
+          <label class="search-modal__label" for="searchInput">Buscar en lo registrado</label>
+          <input class="search-modal__input" id="searchInput" type="search" name="q" placeholder="Título, autor, año, formato…" autocomplete="off" autocapitalize="off" spellcheck="false" aria-controls="searchResults">
+        </form>
+        <p class="search-modal__status" id="searchStatus" role="status" aria-live="polite"></p>
+        <ul class="search-modal__results" id="searchResults" aria-label="Resultados de la búsqueda"></ul>
+        <p class="search-modal__empty" id="searchEmpty" hidden></p>
+      </div>
+    </div>
+  </dialog>
+  <!-- END: SearchModal -->
+<script src="welcome.js" defer></script>
+<script src="search.js" defer></script>
+</body>
+</html>

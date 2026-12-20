@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" width="600" height="900" role="img" aria-label="Portada de Homogenic">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#15051a"/>
+      <stop offset="1" stop-color="#060108"/>
+    </linearGradient>
+    <clipPath id="sleeve"><rect x="40" y="40" width="520" height="520" rx="4"/></clipPath>
+  </defs>
+  <rect width="600" height="900" fill="url(#bg)"/>
+  <rect x="40" y="40" width="520" height="520" rx="4" fill="#05050a" opacity="0.55"/>
+  <g clip-path="url(#sleeve)">
+  <path d="M300 320 m0 -130 a130 130 0 1 1 -92 222 a104 104 0 1 0 147 -166 a78 78 0 1 1 -55 133 a52 52 0 1 0 73 -83" fill="none" stroke="#e879f9" stroke-width="3" opacity="0.85"/>
+  <circle cx="300" cy="320" r="12" fill="#e879f9"/>
+  </g>
+  <rect x="40" y="40" width="520" height="520" rx="4" fill="none" stroke="#e879f9" stroke-width="2" opacity="0.55"/>
+  <line x1="40" y1="600" x2="560" y2="600" stroke="#e879f9" stroke-width="2" opacity="0.55"/>
+  <text x="96" y="700" fill="#f7f2ff" font-family="'Arial Black', Impact, sans-serif" font-size="46" font-weight="900" letter-spacing="1">HOMOGENIC</text>
+
+  <text x="96" y="806" fill="#f7f2ff" font-family="Arial, Helvetica, sans-serif" font-size="22" letter-spacing="2">BJÖRK</text>
+  <text x="96" y="846" fill="#e879f9" font-family="Arial, Helvetica, sans-serif" font-size="13" letter-spacing="3">1997 · VINILO 180G</text>
+  <text x="552" y="846" text-anchor="end" fill="#e879f9" font-family="Arial, Helvetica, sans-serif" font-size="12" letter-spacing="2">ONE LITTLE INDIAN</text>
+</svg>

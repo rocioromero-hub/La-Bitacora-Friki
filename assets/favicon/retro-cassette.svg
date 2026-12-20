@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title desc">
+  <title id="title">Casete retro neón</title>
+  <desc id="desc">Casete de audio con bordes blancos, colores cian, violeta y magenta.</desc>
+  <defs>
+    <linearGradient id="cassette-body" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f8ffff"/>
+      <stop offset=".28" stop-color="#00d9ff"/>
+      <stop offset=".58" stop-color="#a438ff"/>
+      <stop offset=".82" stop-color="#ff2ca8"/>
+      <stop offset="1" stop-color="#fff4bd"/>
+    </linearGradient>
+    <linearGradient id="cassette-window" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#111333"/>
+      <stop offset=".5" stop-color="#4f3cff"/>
+      <stop offset="1" stop-color="#111333"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%">
+      <feDropShadow dx="0" dy="2" stdDeviation="1.5" flood-color="#050411" flood-opacity=".7"/>
+    </filter>
+  </defs>
+  <g filter="url(#shadow)" stroke="#f7f4ff" stroke-width="2.2" stroke-linejoin="round">
+    <path d="M9 12h46l4 5v34l-5 5H10l-5-5V17z" fill="url(#cassette-body)"/>
+    <path d="M12 18h40l3 3v22l-3 3H12l-3-3V21z" fill="#dffcff" opacity=".9"/>
+    <rect x="15" y="23" width="34" height="16" rx="3" fill="url(#cassette-window)" stroke="#f7f4ff"/>
+    <circle cx="24" cy="31" r="6" fill="#dffcff" stroke="#f7f4ff"/>
+    <circle cx="40" cy="31" r="6" fill="#dffcff" stroke="#f7f4ff"/>
+    <circle cx="24" cy="31" r="2.2" fill="#4f3cff" stroke="#f7f4ff"/>
+    <circle cx="40" cy="31" r="2.2" fill="#ff2ca8" stroke="#f7f4ff"/>
+    <path d="M27 31h10" fill="none" stroke="#f7f4ff" stroke-width="2"/>
+    <path d="M17 49h30l-4 5H21z" fill="#f7f4ff" opacity=".9"/>
+    <path d="M22 50h20" fill="none" stroke="#4f3cff" stroke-width="1.5"/>
+  </g>
+  <path d="M12 15h40" fill="none" stroke="#fff" stroke-width="1" opacity=".8"/>
+</svg>

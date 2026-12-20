@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" width="600" height="900" role="img" aria-label="Portada de Hyperion">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2a0f1a"/>
+      <stop offset="1" stop-color="#0d0408"/>
+    </linearGradient>
+    <pattern id="grain" width="6" height="6" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="0.6" fill="#ffffff" opacity="0.06"/>
+    </pattern>
+  </defs>
+  <rect width="600" height="900" fill="url(#bg)"/>
+  <rect width="600" height="900" fill="url(#grain)"/>
+  <rect x="24" y="24" width="552" height="852" fill="none" stroke="#fb7185" stroke-opacity="0.5" stroke-width="2"/>
+  <text x="96" y="70" fill="#fb7185" font-family="Arial, Helvetica, sans-serif" font-size="15" letter-spacing="4">DOUBLEDAY</text>
+  <text x="552" y="70" text-anchor="end" fill="#fb7185" font-family="Arial, Helvetica, sans-serif" font-size="15" letter-spacing="2">1989</text>
+  <rect x="238" y="170" width="124" height="280" fill="none" stroke="#fb7185" stroke-width="3" opacity="0.8"/>
+  <rect x="258" y="200" width="84" height="220" fill="#fb7185" opacity="0.12"/>
+  <line x1="238" y1="240" x2="362" y2="240" stroke="#fb7185" stroke-width="1.5" opacity="0.5"/>
+  <line x1="238" y1="300" x2="362" y2="300" stroke="#fb7185" stroke-width="1.5" opacity="0.5"/>
+  <line x1="238" y1="360" x2="362" y2="360" stroke="#fb7185" stroke-width="1.5" opacity="0.5"/>
+  <line x1="238" y1="420" x2="362" y2="420" stroke="#fb7185" stroke-width="1.5" opacity="0.5"/>
+  <circle cx="300" cy="160" r="9" fill="#fb7185"/>
+  <text x="96" y="600" fill="#f7f2ff" font-family="Georgia, 'Times New Roman', serif" font-size="54" font-weight="700" letter-spacing="1">HYPERION</text>
+
+  <line x1="48" y1="760" x2="150" y2="760" stroke="#fb7185" stroke-width="4"/>
+  <text x="96" y="806" fill="#f7f2ff" font-family="Arial, Helvetica, sans-serif" font-size="21" letter-spacing="2">DAN SIMMONS</text>
+  <text x="96" y="846" fill="#fb7185" font-family="Arial, Helvetica, sans-serif" font-size="13" letter-spacing="3">TAPA DURA</text>
+</svg>

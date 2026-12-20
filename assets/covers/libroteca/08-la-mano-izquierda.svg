@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" width="600" height="900" role="img" aria-label="Portada de La mano izquierda de la oscuridad">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0a2026"/>
+      <stop offset="1" stop-color="#030a0d"/>
+    </linearGradient>
+    <pattern id="grain" width="6" height="6" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="0.6" fill="#ffffff" opacity="0.06"/>
+    </pattern>
+  </defs>
+  <rect width="600" height="900" fill="url(#bg)"/>
+  <rect width="600" height="900" fill="url(#grain)"/>
+  <rect x="24" y="24" width="552" height="852" fill="none" stroke="#5eead4" stroke-opacity="0.5" stroke-width="2"/>
+  <text x="96" y="70" fill="#5eead4" font-family="Arial, Helvetica, sans-serif" font-size="15" letter-spacing="4">ACE BOOKS</text>
+  <text x="552" y="70" text-anchor="end" fill="#5eead4" font-family="Arial, Helvetica, sans-serif" font-size="15" letter-spacing="2">1969</text>
+  <polygon points="300,180 430,250 430,390 300,460 170,390 170,250" fill="none" stroke="#5eead4" stroke-width="3" opacity="0.85"/>
+  <polygon points="300,180 300,320 170,250" fill="#5eead4" opacity="0.10"/>
+  <polygon points="300,320 430,250 430,390 300,460" fill="#5eead4" opacity="0.18"/>
+  <line x1="300" y1="320" x2="300" y2="460" stroke="#5eead4" stroke-width="2" opacity="0.6"/>
+  <text x="96" y="540" fill="#f7f2ff" font-family="Georgia, 'Times New Roman', serif" font-size="46" font-weight="700" letter-spacing="1">LA MANO</text>
+  <text x="96" y="602" fill="#f7f2ff" font-family="Georgia, 'Times New Roman', serif" font-size="46" font-weight="700" letter-spacing="1">IZQUIERDA</text>
+  <text x="96" y="664" fill="#f7f2ff" font-family="Georgia, 'Times New Roman', serif" font-size="46" font-weight="700" letter-spacing="1">DE LA OSCURIDAD</text>
+
+  <line x1="48" y1="760" x2="150" y2="760" stroke="#5eead4" stroke-width="4"/>
+  <text x="96" y="806" fill="#f7f2ff" font-family="Arial, Helvetica, sans-serif" font-size="21" letter-spacing="2">URSULA K. LE GUIN</text>
+  <text x="96" y="846" fill="#5eead4" font-family="Arial, Helvetica, sans-serif" font-size="13" letter-spacing="3">BOLSILLO</text>
+</svg>

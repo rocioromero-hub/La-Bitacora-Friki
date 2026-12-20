@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" width="600" height="900" role="img" aria-label="Portada de Discovery">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#051a1a"/>
+      <stop offset="1" stop-color="#010808"/>
+    </linearGradient>
+    <clipPath id="sleeve"><rect x="40" y="40" width="520" height="520" rx="4"/></clipPath>
+  </defs>
+  <rect width="600" height="900" fill="url(#bg)"/>
+  <rect x="40" y="40" width="520" height="520" rx="4" fill="#05050a" opacity="0.55"/>
+  <g clip-path="url(#sleeve)">
+  <rect x="150" y="285" width="14" height="70" fill="#2dd4bf" opacity="0.65"/>
+  <rect x="177" y="255" width="14" height="130" fill="#2dd4bf" opacity="0.65"/>
+  <rect x="204" y="225" width="14" height="190" fill="#2dd4bf" opacity="0.65"/>
+  <rect x="231" y="245" width="14" height="150" fill="#2dd4bf" opacity="0.65"/>
+  <rect x="258" y="205" width="14" height="230" fill="#2dd4bf" opacity="0.65"/>
+  <rect x="285" y="265" width="14" height="110" fill="#2dd4bf" opacity="0.65"/>
+  <rect x="312" y="230" width="14" height="180" fill="#2dd4bf" opacity="0.65"/>
+  <rect x="339" y="275" width="14" height="90" fill="#2dd4bf" opacity="0.65"/>
+  <rect x="366" y="240" width="14" height="160" fill="#2dd4bf" opacity="0.65"/>
+  <rect x="393" y="260" width="14" height="120" fill="#2dd4bf" opacity="0.65"/>
+  <rect x="420" y="220" width="14" height="200" fill="#2dd4bf" opacity="0.65"/>
+  <rect x="447" y="280" width="14" height="80" fill="#2dd4bf" opacity="0.65"/>
+
+  </g>
+  <rect x="40" y="40" width="520" height="520" rx="4" fill="none" stroke="#2dd4bf" stroke-width="2" opacity="0.55"/>
+  <line x1="40" y1="600" x2="560" y2="600" stroke="#2dd4bf" stroke-width="2" opacity="0.55"/>
+  <text x="96" y="700" fill="#f7f2ff" font-family="'Arial Black', Impact, sans-serif" font-size="46" font-weight="900" letter-spacing="1">DISCOVERY</text>
+
+  <text x="96" y="806" fill="#f7f2ff" font-family="Arial, Helvetica, sans-serif" font-size="22" letter-spacing="2">DAFT PUNK</text>
+  <text x="96" y="846" fill="#2dd4bf" font-family="Arial, Helvetica, sans-serif" font-size="13" letter-spacing="3">2001 · CD REMASTERIZADO</text>
+  <text x="552" y="846" text-anchor="end" fill="#2dd4bf" font-family="Arial, Helvetica, sans-serif" font-size="12" letter-spacing="2">VIRGIN</text>
+</svg>
