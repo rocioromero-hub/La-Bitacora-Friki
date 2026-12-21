@@ -330,7 +330,7 @@
 </style>
 <link rel="stylesheet" href="styles.css">
 </head>
-<body class="page-blockbuster min-h-screen text-soft-white antialiased flex flex-col relative selection:bg-neon-cyan selection:text-space">
+<body class="page-blockbuster min-h-screen text-soft-white antialiased flex flex-col relative selection:bg-neon-cyan selection:text-space" data-sync-section="blockbuster">
 <!-- Scanline Retro CRT Atmosphere Layer -->
 <div class="fixed inset-0 crt-scanlines z-50 pointer-events-none opacity-45"></div>
 <!-- Ambient Star Dust Glints -->
@@ -367,11 +367,11 @@
 <main class="flex-1 max-w-7xl w-full mx-auto px-6 py-4 flex flex-col justify-between relative overflow-hidden" data-purpose="bookshelf-scene">
 <!-- Shelf Section Header: Title & Action -->
 <section class="mb-2 shrink-0 z-10" data-purpose="section-title"><div class="flex flex-wrap items-center justify-between gap-3 w-full">
-<div class="flex items-center gap-3">
+<div class="flex flex-wrap items-center gap-x-3 gap-y-1">
 <h1 class="font-display text-3xl sm:text-4xl font-black uppercase tracking-tight drop-shadow-[0_2px_12px_rgba(0,212,255,0.45)] text-soft-white" style="font-weight: 900; letter-spacing: 0.05em; text-transform: uppercase;">
       EL BLOCKBUSTER
     </h1>
-
+    <p class="sync-badge" id="syncBadge" data-sync-state="local" data-sync-mode="local" role="status" aria-live="polite" title="Los registros solo se guardan en este navegador.">MODO LOCAL · SOLO EN ESTE NAVEGADOR</p>
 </div>
 <div class="flex items-center gap-3">
 
@@ -740,6 +740,8 @@
 
 
 
+<script src="config.js" defer></script>
+<script src="db.js" defer></script>
 <script src="blockbuster.js" defer></script>
 <script src="search.js" defer></script>
 </body></html>

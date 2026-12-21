@@ -11,6 +11,7 @@
   /* ------------------------------------------------------------------ */
 
   const STORAGE_KEY = 'bitacoraFriki.libroteca.v1';
+  const SECTION_ID = 'libroteca';
   const STORAGE_VERSION = 1;
   const COVER_DEBOUNCE_MS = 400;
   const LABEL_MAX_LENGTH = 28;
@@ -194,7 +195,8 @@
       review: typeof tape.review === 'string' ? tape.review : '',
       coverUrl: isCoverSource(tape.coverUrl) ? tape.coverUrl.trim() : '',
       link: isHttpsUrl(tape.link) ? tape.link : '',
-      createdAt: typeof tape.createdAt === 'string' ? tape.createdAt : ''
+      createdAt: typeof tape.createdAt === 'string' ? tape.createdAt : '',
+      updatedAt: typeof tape.updatedAt === 'string' ? tape.updatedAt : ''
     };
   };
 
@@ -211,6 +213,25 @@
     });
 
     return result;
+  };
+
+  const buildStateFromData = (rawTapes, rawLinks, storedNextNumber) => {
+    const customTapes = (Array.isArray(rawTapes) ? rawTapes : []).map(normalizeStoredTape).filter(Boolean);
+    const highestId = customTapes.reduce((highest, tape) => {
+      const match = /^custom-(\d+)$/.exec(tape.id);
+      return match ? Math.max(highest, Number(match[1])) : highest;
+    }, 0);
+
+    const storedNext = Number.isInteger(storedNextNumber) && storedNextNumber > 0
+      ? storedNextNumber
+      : 1;
+
+    return {
+      version: STORAGE_VERSION,
+      customTapes,
+      links: sanitizeLinks(rawLinks),
+      nextCustomNumber: Math.max(storedNext, highestId + 1, customTapes.length + 1)
+    };
   };
 
   const readStoredState = () => {
@@ -245,22 +266,7 @@
       return createEmptyState();
     }
 
-    const customTapes = parsed.customTapes.map(normalizeStoredTape).filter(Boolean);
-    const highestId = customTapes.reduce((highest, tape) => {
-      const match = /^custom-(\d+)$/.exec(tape.id);
-      return match ? Math.max(highest, Number(match[1])) : highest;
-    }, 0);
-
-    const storedNext = Number.isInteger(parsed.nextCustomNumber) && parsed.nextCustomNumber > 0
-      ? parsed.nextCustomNumber
-      : 1;
-
-    return {
-      version: STORAGE_VERSION,
-      customTapes,
-      links: sanitizeLinks(parsed.links),
-      nextCustomNumber: Math.max(storedNext, highestId + 1, customTapes.length + 1)
-    };
+    return buildStateFromData(parsed.customTapes, parsed.links, parsed.nextCustomNumber);
   };
 
   const saveState = () => {
@@ -462,6 +468,100 @@
     if (message) {
       els.appStatus.textContent = message;
     }
+  };
+
+  /* ------------------------------------------------------------------ */
+  /* Sincronización con la base de datos compartida (db.js)              */
+  /* ------------------------------------------------------------------ */
+
+  const handleSyncError = (error) => {
+    if (error && error.dbCode === 'not-configured') {
+      return;
+    }
+
+    const detail = error && error.message ? error.message : 'error';
+    console.warn(`libroteca.js: no se pudo sincronizar con la base de datos compartida (${detail}).`);
+  };
+
+  const remapSyncedTape = (oldId, saved) => {
+    if (!saved || typeof saved.id !== 'string' || saved.id === oldId) {
+      return;
+    }
+
+    const tape = state.customTapes.find((item) => item.id === oldId);
+    if (!tape) {
+      return;
+    }
+
+    tape.id = saved.id;
+    tape.tapeId = typeof saved.tapeId === 'string' ? saved.tapeId : tape.tapeId;
+
+    if (Object.prototype.hasOwnProperty.call(state.links, oldId)) {
+      state.links[saved.id] = state.links[oldId];
+      delete state.links[oldId];
+    }
+
+    const match = /^custom-(\d+)$/.exec(saved.id);
+    if (match) {
+      state.nextCustomNumber = Math.max(state.nextCustomNumber, Number(match[1]) + 1);
+    }
+
+    saveState();
+    renderCustomTapes();
+  };
+
+  const syncNewTape = (tape) => {
+    const database = window.BitacoraDB;
+    if (!database || typeof database.addEntry !== 'function') {
+      return;
+    }
+
+    const match = /^custom-(\d+)$/.exec(tape.id);
+    const preferredSeq = match ? Number(match[1]) : undefined;
+
+    database.addEntry(SECTION_ID, () => ({ ...tape }), preferredSeq)
+      .then((saved) => {
+        remapSyncedTape(tape.id, saved);
+        if (saved && saved.id !== tape.id) {
+          setAppStatus(`«${tape.title}» registrado en la estantería. LIBRO ${saved.tapeId}.`);
+        }
+      })
+      .catch(handleSyncError);
+  };
+
+  const syncSavedLink = (record, url) => {
+    const database = window.BitacoraDB;
+    if (!database || !record) {
+      return;
+    }
+
+    if (record.isCustom) {
+      const tape = state.customTapes.find((item) => item.id === record.id);
+      if (tape && typeof database.updateEntry === 'function') {
+        database.updateEntry(SECTION_ID, { ...tape }).catch(handleSyncError);
+      }
+      return;
+    }
+
+    if (typeof database.setLink === 'function') {
+      database.setLink(SECTION_ID, record.key, url).catch(handleSyncError);
+    }
+  };
+
+  const handleRemoteData = (event) => {
+    if (!(event instanceof CustomEvent) || !event.detail || event.detail.section !== SECTION_ID) {
+      return;
+    }
+
+    state = readStoredState();
+
+    if (!els.cabinet) {
+      return;
+    }
+
+    const scrollTop = els.cabinet.scrollTop;
+    renderCustomTapes();
+    els.cabinet.scrollTop = scrollTop;
   };
 
   /* ------------------------------------------------------------------ */
@@ -700,6 +800,7 @@
       const tape = state.customTapes.find((item) => item.id === currentRecord.id);
       if (tape) {
         tape.link = value;
+        tape.updatedAt = new Date().toISOString();
       }
     }
 
@@ -725,6 +826,7 @@
     syncLinkButtonLabel(currentRecord);
     setLinkPanel(false);
     setModalStatus(value === '' ? TEXT.linkRemoved : TEXT.linkSaved);
+    syncSavedLink(currentRecord, value);
 
     if (els.linkBtn) {
       els.linkBtn.focus();
@@ -1028,6 +1130,7 @@
 
     const number = state.nextCustomNumber;
     const tape = buildTapeFromForm(readFormValues(), number);
+    tape.updatedAt = new Date().toISOString();
 
     state.customTapes.push(tape);
     state.nextCustomNumber = number + 1;
@@ -1039,6 +1142,7 @@
     }
 
     renderCustomTapes();
+    syncNewTape(tape);
 
     const newCard = els.cabinet
       ? els.cabinet.querySelector(`[data-custom-tape="${tape.id}"]`)
@@ -1427,6 +1531,7 @@
 
     window.addEventListener('hashchange', openCardFromHash);
     document.addEventListener('bitacora:abrir-ficha', handleOpenCardRequest);
+    document.addEventListener('bitacora:datos-actualizados', handleRemoteData);
     bindFieldListeners();
   };
 

@@ -452,6 +452,7 @@
 
     window.addEventListener('keydown', handleKeydown);
     window.addEventListener('storage', handleStorage);
+    document.addEventListener('bitacora:datos-actualizados', handleStorage);
     window.addEventListener('hashchange', () => {
       if (els.dialog && els.dialog.open) {
         closeSearch({ restoreFocus: false });

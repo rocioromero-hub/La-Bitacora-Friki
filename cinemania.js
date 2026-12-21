@@ -926,6 +926,7 @@
     window.addEventListener('storage', handleStorage);
     window.addEventListener('focus', handleFocus);
     document.addEventListener('visibilitychange', handleVisibility);
+    document.addEventListener('bitacora:datos-actualizados', () => refreshPlaylist('db'));
     window.addEventListener('pagehide', handlePageHide);
     window.addEventListener('pageshow', handlePageShow);
   };

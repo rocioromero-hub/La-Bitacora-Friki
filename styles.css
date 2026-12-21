@@ -3916,3 +3916,79 @@
             font-size: 9px;
         }
     }
+
+/* ================================================================== */
+/* Estado de la base de datos compartida (syncBadge)                   */
+/* ================================================================== */
+
+.sync-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin: 0;
+    padding: 0.28rem 0.6rem;
+    border: 1px solid rgba(125, 255, 179, 0.45);
+    border-radius: 999px;
+    background: rgba(7, 7, 22, 0.72);
+    color: #7dffb3;
+    font-family: "Retron 2000", monospace;
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    line-height: 1.2;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.sync-badge::before {
+    content: "";
+    flex: none;
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 50%;
+    background: currentColor;
+    box-shadow: 0 0 8px currentColor;
+}
+
+.sync-badge[data-sync-state="local"] {
+    border-color: rgba(255, 209, 102, 0.5);
+    color: #ffd166;
+}
+
+.sync-badge[data-sync-state="syncing"] {
+    border-color: rgba(0, 212, 255, 0.5);
+    color: #9ff4ff;
+}
+
+.sync-badge[data-sync-state="syncing"]::before {
+    animation: sync-badge-pulse 1.1s ease-in-out infinite;
+}
+
+.sync-badge[data-sync-state="error"] {
+    border-color: rgba(255, 123, 156, 0.55);
+    color: #ff7b9c;
+}
+
+@keyframes sync-badge-pulse {
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.25;
+    }
+}
+
+@media (max-width: 640px) {
+    .sync-badge {
+        padding: 0.24rem 0.5rem;
+        font-size: 0.55rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sync-badge[data-sync-state="syncing"]::before {
+        animation: none;
+    }
+}

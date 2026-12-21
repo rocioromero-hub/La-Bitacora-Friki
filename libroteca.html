@@ -330,7 +330,7 @@
 </style>
 <link rel="stylesheet" href="styles.css">
 </head>
-<body class="page-libroteca min-h-screen text-soft-white antialiased flex flex-col relative selection:bg-neon-cyan selection:text-space">
+<body class="page-libroteca min-h-screen text-soft-white antialiased flex flex-col relative selection:bg-neon-cyan selection:text-space" data-sync-section="libroteca">
 <!-- Scanline Retro CRT Atmosphere Layer -->
 <div class="fixed inset-0 crt-scanlines z-50 pointer-events-none opacity-45"></div>
 <!-- Ambient Star Dust Glints -->
@@ -365,10 +365,11 @@
 <main class="flex-1 max-w-7xl w-full mx-auto px-6 py-4 flex flex-col justify-between relative overflow-hidden" data-purpose="bookshelf-scene">
 <!-- Shelf Section Header: Title & Action -->
 <section class="mb-2 shrink-0 z-10" data-purpose="section-title"><div class="flex flex-wrap items-center justify-between gap-3 w-full">
-<div class="flex items-center gap-3">
+<div class="flex flex-wrap items-center gap-x-3 gap-y-1">
 <h1 class="font-display text-3xl sm:text-4xl font-black uppercase tracking-tight drop-shadow-[0_2px_12px_rgba(0,212,255,0.45)] text-soft-white" style="font-weight: 900; letter-spacing: 0.05em; text-transform: uppercase;">
       LA LIBROTECA
     </h1>
+    <p class="sync-badge" id="syncBadge" data-sync-state="local" data-sync-mode="local" role="status" aria-live="polite" title="Los registros solo se guardan en este navegador.">MODO LOCAL · SOLO EN ESTE NAVEGADOR</p>
 </div>
 <div class="flex items-center gap-3">
 <button id="registerTapeBtn" aria-haspopup="dialog" aria-controls="vhsModal" class="inline-flex items-center gap-2 px-3 py-1.5 bg-gradient-to-r from-surface-darker to-[#1a1538] border text-neon-cyan hover:text-soft-white hover:border-neon-cyan hover:shadow-[0_0_20px_rgba(0,212,255,0.6)] active:translate-y-0.5 font-mono text-[11px] font-bold uppercase tracking-widest transition-all cursor-pointer rounded border-cyber-purple" type="button">
@@ -716,6 +717,8 @@
     document.addEventListener('DOMContentLoaded', applyRegisteredCovers);
   })();
 </script>
+<script src="config.js" defer></script>
+<script src="db.js" defer></script>
 <script src="libroteca.js" defer></script>
 <script src="search.js" defer></script>
 </body></html>
