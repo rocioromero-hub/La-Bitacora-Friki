@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="title desc">
+  <title id="title">Cinta VHS holográfica 3D</title>
+  <desc id="desc">Cinta VHS de cristal holográfico iridiscente en perspectiva, con carretes visibles, brillos y destellos.</desc>
+  <defs>
+    <radialGradient id="aura" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#8fe6ff" stop-opacity=".38"/>
+      <stop offset=".55" stop-color="#b49cff" stop-opacity=".15"/>
+      <stop offset="1" stop-color="#b49cff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="ground" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#a8e9ff" stop-opacity=".45"/>
+      <stop offset=".6" stop-color="#c4b2ff" stop-opacity=".18"/>
+      <stop offset="1" stop-color="#c4b2ff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="front" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f7fdff"/>
+      <stop offset=".2" stop-color="#9eeaff"/>
+      <stop offset=".44" stop-color="#bfb0ff"/>
+      <stop offset=".66" stop-color="#ffa6da"/>
+      <stop offset=".85" stop-color="#ffd5a0"/>
+      <stop offset="1" stop-color="#fff3c4"/>
+    </linearGradient>
+    <linearGradient id="top" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset=".45" stop-color="#c6f3ff"/>
+      <stop offset=".78" stop-color="#e3d6ff"/>
+      <stop offset="1" stop-color="#ffd9ef"/>
+    </linearGradient>
+    <linearGradient id="side" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b394ff" stop-opacity=".92"/>
+      <stop offset=".5" stop-color="#e27fdc" stop-opacity=".86"/>
+      <stop offset="1" stop-color="#7d7bff" stop-opacity=".92"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".9"/>
+      <stop offset=".4" stop-color="#ffffff" stop-opacity=".15"/>
+      <stop offset=".7" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity=".35"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".95"/>
+      <stop offset=".45" stop-color="#ffffff" stop-opacity=".3"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity=".75"/>
+    </linearGradient>
+    <linearGradient id="reelGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset=".5" stop-color="#b9c9ff"/>
+      <stop offset="1" stop-color="#7f7cc8"/>
+    </linearGradient>
+    <linearGradient id="label" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ff8fd0"/>
+      <stop offset=".5" stop-color="#9eeaff"/>
+      <stop offset="1" stop-color="#ffe59c"/>
+    </linearGradient>
+    <filter id="shadow" x="-25%" y="-25%" width="150%" height="170%" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="10" stdDeviation="7" flood-color="#120b3d" flood-opacity=".55"/>
+      <feDropShadow dx="0" dy="0" stdDeviation="7" flood-color="#6fdcff" flood-opacity=".32"/>
+    </filter>
+    <clipPath id="frontClip">
+      <rect x="40" y="92" width="156" height="104" rx="9"/>
+    </clipPath>
+    <g id="reel">
+      <circle r="14" fill="url(#reelGrad)" fill-opacity=".88" stroke="#ffffff" stroke-opacity=".7" stroke-width="1"/>
+      <circle r="9.5" fill="none" stroke="#3c347e" stroke-opacity=".35" stroke-width="1"/>
+      <path d="M0 -12 L0 -5 M10.4 6 L4.3 2.5 M-10.4 6 L-4.3 2.5" stroke="#ffffff" stroke-opacity=".85" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+      <circle r="4.2" fill="#241f58" stroke="#ffffff" stroke-opacity=".75" stroke-width="1"/>
+    </g>
+  </defs>
+
+  <ellipse cx="128" cy="140" rx="112" ry="86" fill="url(#aura)"/>
+  <ellipse cx="128" cy="216" rx="88" ry="9" fill="url(#ground)"/>
+
+  <g filter="url(#shadow)">
+    <path d="M196 92 L212 78 L212 182 L196 196 Z" fill="url(#side)" stroke="url(#rim)" stroke-width="1.4" stroke-linejoin="round"/>
+    <path d="M40 92 L56 78 L212 78 L196 92 Z" fill="url(#top)" stroke="url(#rim)" stroke-width="1.4" stroke-linejoin="round"/>
+    <rect x="40" y="92" width="156" height="104" rx="9" fill="url(#front)" stroke="url(#rim)" stroke-width="1.8"/>
+  </g>
+
+  <path d="M64 80 L102 80 L74 91 L46 91 Z" fill="#ffffff" opacity=".5"/>
+  <path d="M56 78 L212 78" stroke="#ffffff" stroke-opacity=".85" stroke-width="1.4" stroke-linecap="round" fill="none"/>
+  <path d="M212 80 L212 180" stroke="#ffffff" stroke-opacity=".5" stroke-width="1.4" stroke-linecap="round" fill="none"/>
+
+  <g clip-path="url(#frontClip)">
+    <path d="M40 92 L88 92 L58 196 L40 196 Z" fill="url(#glass)" opacity=".5"/>
+    <rect x="64" y="104" width="108" height="42" rx="6" fill="#1b1748" fill-opacity=".84" stroke="#ffffff" stroke-opacity=".5" stroke-width="1.2"/>
+    <rect x="67" y="107" width="102" height="14" rx="4" fill="#ffffff" opacity=".08"/>
+    <use href="#reel" x="92" y="125"/>
+    <use href="#reel" x="144" y="125"/>
+    <rect x="52" y="158" width="132" height="28" rx="7" fill="#ffffff" fill-opacity=".16" stroke="#ffffff" stroke-opacity=".38" stroke-width="1.2"/>
+    <rect x="62" y="170" width="112" height="3" rx="1.5" fill="url(#label)" opacity=".9"/>
+    <rect x="62" y="176" width="76" height="3" rx="1.5" fill="#ffffff" opacity=".55"/>
+  </g>
+
+  <path d="M48 100 L48 186" stroke="#ffffff" stroke-opacity=".55" stroke-width="2" stroke-linecap="round" fill="none"/>
+  <path d="M50 98 Q54 94 62 94" stroke="#ffffff" stroke-opacity=".9" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+
+  <path d="M214 50 C215 57 216 58 223 59 C216 60 215 61 214 68 C213 61 212 60 205 59 C212 58 213 57 214 50 Z" fill="#ffffff" opacity=".92"/>
+  <path d="M36 42 C36.8 47 37.5 47.8 43 48.5 C37.5 49.2 36.8 50 36 55 C35.2 50 34.5 49.2 29 48.5 C34.5 47.8 35.2 47 36 42 Z" fill="#bff3ff" opacity=".85"/>
+  <circle cx="232" cy="122" r="2" fill="#ffffff" opacity=".75"/>
+</svg>

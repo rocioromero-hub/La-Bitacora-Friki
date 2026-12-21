@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="title desc">
+  <title id="title">Libros holográficos 3D</title>
+  <desc id="desc">Pila de tres libros de cristal holográfico iridiscente con lomo, páginas y marcapáginas, en perspectiva y con destellos.</desc>
+  <defs>
+    <radialGradient id="aura" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#ffe38f" stop-opacity=".34"/>
+      <stop offset=".55" stop-color="#b49cff" stop-opacity=".15"/>
+      <stop offset="1" stop-color="#b49cff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="ground" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#ffe9a0" stop-opacity=".42"/>
+      <stop offset=".6" stop-color="#b8a6ff" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#b8a6ff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="top" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset=".45" stop-color="#fff3c4"/>
+      <stop offset=".78" stop-color="#ffd9ef"/>
+      <stop offset="1" stop-color="#c6f3ff"/>
+    </linearGradient>
+    <linearGradient id="book1" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#eafcff"/>
+      <stop offset=".26" stop-color="#9eeaff"/>
+      <stop offset=".58" stop-color="#a9b6ff"/>
+      <stop offset=".84" stop-color="#cd9bff"/>
+      <stop offset="1" stop-color="#f0b6ff"/>
+    </linearGradient>
+    <linearGradient id="book2" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fff2fa"/>
+      <stop offset=".28" stop-color="#ffa6da"/>
+      <stop offset=".6" stop-color="#e59bff"/>
+      <stop offset=".84" stop-color="#ffb592"/>
+      <stop offset="1" stop-color="#ffe59c"/>
+    </linearGradient>
+    <linearGradient id="book3" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fffdf0"/>
+      <stop offset=".3" stop-color="#ffe98f"/>
+      <stop offset=".62" stop-color="#ffc99a"/>
+      <stop offset=".84" stop-color="#ffa6cf"/>
+      <stop offset="1" stop-color="#d9b8ff"/>
+    </linearGradient>
+    <linearGradient id="ribbon" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff9bd6"/>
+      <stop offset="1" stop-color="#ff6fbd"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".9"/>
+      <stop offset=".4" stop-color="#ffffff" stop-opacity=".15"/>
+      <stop offset=".7" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity=".35"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".95"/>
+      <stop offset=".45" stop-color="#ffffff" stop-opacity=".3"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity=".75"/>
+    </linearGradient>
+    <filter id="shadow" x="-25%" y="-25%" width="150%" height="170%" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="10" stdDeviation="7" flood-color="#120b3d" flood-opacity=".55"/>
+      <feDropShadow dx="0" dy="0" stdDeviation="7" flood-color="#ffd98f" flood-opacity=".28"/>
+    </filter>
+    <clipPath id="spine1Clip"><rect x="34" y="168" width="172" height="28" rx="5"/></clipPath>
+    <clipPath id="spine2Clip"><rect x="46" y="140" width="170" height="28" rx="5"/></clipPath>
+    <clipPath id="spine3Clip"><rect x="38" y="112" width="154" height="28" rx="5"/></clipPath>
+  </defs>
+
+  <ellipse cx="128" cy="140" rx="114" ry="84" fill="url(#aura)"/>
+  <ellipse cx="128" cy="212" rx="92" ry="9" fill="url(#ground)"/>
+
+  <g filter="url(#shadow)">
+    <!-- Libro inferior -->
+    <path d="M206 170 L217 168 L217 191 L206 194 Z" fill="#ffffff" fill-opacity=".82"/>
+    <path d="M209 177 L215 176 M209 183 L215 182 M209 189 L215 188" stroke="#8f84d8" stroke-opacity=".6" stroke-width="1" fill="none"/>
+    <rect x="34" y="168" width="172" height="28" rx="5" fill="url(#book1)" stroke="url(#rim)" stroke-width="1.8"/>
+    <g clip-path="url(#spine1Clip)">
+      <path d="M34 168 L98 168 L70 196 L34 196 Z" fill="url(#glass)" opacity=".42"/>
+    </g>
+    <path d="M52 170 V194 M58 170 V194" stroke="#ffffff" stroke-opacity=".65" stroke-width="2" stroke-linecap="round" fill="none"/>
+    <rect x="100" y="175" width="80" height="14" rx="3" fill="#ffffff" fill-opacity=".2" stroke="#ffffff" stroke-opacity=".5" stroke-width="1.1"/>
+    <path d="M42 170.5 H198" stroke="#ffffff" stroke-opacity=".68" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+
+    <!-- Libro central -->
+    <path d="M216 142 L227 140 L227 163 L216 166 Z" fill="#ffffff" fill-opacity=".82"/>
+    <path d="M219 149 L225 148 M219 155 L225 154 M219 161 L225 160" stroke="#8f84d8" stroke-opacity=".6" stroke-width="1" fill="none"/>
+    <rect x="46" y="140" width="170" height="28" rx="5" fill="url(#book2)" stroke="url(#rim)" stroke-width="1.8"/>
+    <g clip-path="url(#spine2Clip)">
+      <path d="M46 140 L112 140 L84 168 L46 168 Z" fill="url(#glass)" opacity=".42"/>
+    </g>
+    <path d="M64 142 V166 M70 142 V166" stroke="#ffffff" stroke-opacity=".65" stroke-width="2" stroke-linecap="round" fill="none"/>
+    <rect x="112" y="147" width="82" height="14" rx="3" fill="#ffffff" fill-opacity=".2" stroke="#ffffff" stroke-opacity=".5" stroke-width="1.1"/>
+    <path d="M54 142.5 H208" stroke="#ffffff" stroke-opacity=".68" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+
+    <!-- Libro superior -->
+    <path d="M194 112 L210 99 L210 127 L194 140 Z" fill="#ffffff" fill-opacity=".86"/>
+    <path d="M197 116 L207 108 M197 122 L207 114 M197 128 L207 120 M197 134 L207 126" stroke="#9a8be0" stroke-opacity=".55" stroke-width="1" fill="none"/>
+    <path d="M38 112 L52 98 L214 98 L192 112 Z" fill="url(#top)" stroke="url(#rim)" stroke-width="1.6" stroke-linejoin="round"/>
+    <path d="M58 108 L68 101 L196 101 L184 108 Z" fill="none" stroke="#ffffff" stroke-opacity=".6" stroke-width="1.2"/>
+    <path d="M72 99 L100 99 L74 109 L46 109 Z" fill="#ffffff" opacity=".48"/>
+    <rect x="38" y="112" width="154" height="28" rx="5" fill="url(#book3)" stroke="url(#rim)" stroke-width="1.8"/>
+    <g clip-path="url(#spine3Clip)">
+      <path d="M38 112 L104 112 L76 140 L38 140 Z" fill="url(#glass)" opacity=".45"/>
+    </g>
+    <path d="M56 114 V138 M62 114 V138" stroke="#ffffff" stroke-opacity=".68" stroke-width="2" stroke-linecap="round" fill="none"/>
+    <rect x="96" y="119" width="78" height="14" rx="3" fill="#ffffff" fill-opacity=".24" stroke="#ffffff" stroke-opacity=".55" stroke-width="1.1"/>
+    <path d="M46 114.5 H184" stroke="#ffffff" stroke-opacity=".7" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+    <path d="M52 98 H214" stroke="#ffffff" stroke-opacity=".85" stroke-width="1.4" stroke-linecap="round" fill="none"/>
+
+    <!-- Marcapáginas -->
+    <path d="M150 112 L162 112 L164 174 L157 167 L150 175 Z" fill="url(#ribbon)" stroke="#ffffff" stroke-opacity=".65" stroke-width="1" stroke-linejoin="round"/>
+  </g>
+
+  <path d="M218 62 C219 70 220 71 228 72 C220 73 219 74 218 82 C217 74 216 73 208 72 C216 71 217 70 218 62 Z" fill="#ffffff" opacity=".92"/>
+  <path d="M32 78 C32.8 83 33.5 83.8 39 84.5 C33.5 85.2 32.8 86 32 91 C31.2 86 30.5 85.2 25 84.5 C30.5 83.8 31.2 83 32 78 Z" fill="#fff0b8" opacity=".9"/>
+  <circle cx="228" cy="130" r="2" fill="#ffffff" opacity=".75"/>
+  <circle cx="28" cy="140" r="1.8" fill="#ffffff" opacity=".6"/>
+</svg>

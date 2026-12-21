@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="title desc">
+  <title id="title">Televisor CRT holográfico 3D</title>
+  <desc id="desc">Televisor CRT retro de cristal holográfico iridiscente con antena, diales cromados y una pantalla con atardecer de neón.</desc>
+  <defs>
+    <radialGradient id="aura" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#b49cff" stop-opacity=".38"/>
+      <stop offset=".55" stop-color="#8fe6ff" stop-opacity=".15"/>
+      <stop offset="1" stop-color="#8fe6ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="ground" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#c4b0ff" stop-opacity=".45"/>
+      <stop offset=".6" stop-color="#8fe6ff" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#8fe6ff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="front" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f7fdff"/>
+      <stop offset=".22" stop-color="#9eeaff"/>
+      <stop offset=".48" stop-color="#bfb0ff"/>
+      <stop offset=".72" stop-color="#ffa6da"/>
+      <stop offset=".9" stop-color="#ffd5a0"/>
+      <stop offset="1" stop-color="#fff3c4"/>
+    </linearGradient>
+    <linearGradient id="top" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset=".45" stop-color="#d4e6ff"/>
+      <stop offset=".78" stop-color="#e3d6ff"/>
+      <stop offset="1" stop-color="#ffd9ef"/>
+    </linearGradient>
+    <linearGradient id="side" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#a58fff" stop-opacity=".92"/>
+      <stop offset=".5" stop-color="#d987ff" stop-opacity=".86"/>
+      <stop offset="1" stop-color="#7d8bff" stop-opacity=".92"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".9"/>
+      <stop offset=".4" stop-color="#ffffff" stop-opacity=".15"/>
+      <stop offset=".7" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity=".35"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".95"/>
+      <stop offset=".45" stop-color="#ffffff" stop-opacity=".3"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity=".75"/>
+    </linearGradient>
+    <linearGradient id="chrome" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset=".35" stop-color="#d3ddff"/>
+      <stop offset=".62" stop-color="#8d95dc"/>
+      <stop offset=".82" stop-color="#c8d2ff"/>
+      <stop offset="1" stop-color="#eef3ff"/>
+    </linearGradient>
+    <linearGradient id="screen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1c1950"/>
+      <stop offset=".34" stop-color="#3a2f9a"/>
+      <stop offset=".58" stop-color="#8f4fc4"/>
+      <stop offset=".78" stop-color="#ff8fc8"/>
+      <stop offset="1" stop-color="#ffd28f"/>
+    </linearGradient>
+    <radialGradient id="sun" cx="50%" cy="45%" r="60%">
+      <stop offset="0" stop-color="#fffbe0"/>
+      <stop offset=".45" stop-color="#ffe089"/>
+      <stop offset=".8" stop-color="#ff9fca"/>
+      <stop offset="1" stop-color="#ff7fc2" stop-opacity=".85"/>
+    </radialGradient>
+    <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="1.4" fill="#ffffff" fill-opacity=".13"/>
+    </pattern>
+    <filter id="shadow" x="-25%" y="-25%" width="150%" height="170%" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="10" stdDeviation="7" flood-color="#120b3d" flood-opacity=".55"/>
+      <feDropShadow dx="0" dy="0" stdDeviation="7" flood-color="#b78fff" flood-opacity=".3"/>
+    </filter>
+    <clipPath id="screenClip">
+      <rect x="54" y="94" width="116" height="70" rx="10"/>
+    </clipPath>
+  </defs>
+
+  <ellipse cx="128" cy="136" rx="114" ry="86" fill="url(#aura)"/>
+  <ellipse cx="128" cy="216" rx="92" ry="9" fill="url(#ground)"/>
+
+  <g filter="url(#shadow)">
+    <!-- Antena -->
+    <path d="M118 66 L80 22" stroke="url(#chrome)" stroke-width="4.6" stroke-linecap="round" fill="none"/>
+    <path d="M140 66 L184 19" stroke="url(#chrome)" stroke-width="4.6" stroke-linecap="round" fill="none"/>
+    <path d="M116 62 L82 25" stroke="#ffffff" stroke-opacity=".65" stroke-width="1.2" stroke-linecap="round" fill="none"/>
+    <circle cx="80" cy="22" r="5.6" fill="url(#chrome)" stroke="#ffffff" stroke-opacity=".75" stroke-width="1.2"/>
+    <circle cx="184" cy="19" r="5.6" fill="url(#chrome)" stroke="#ffffff" stroke-opacity=".75" stroke-width="1.2"/>
+    <rect x="109" y="58" width="38" height="14" rx="7" fill="url(#chrome)" stroke="#ffffff" stroke-opacity=".7" stroke-width="1.2"/>
+
+    <!-- Carcasa -->
+    <path d="M222 76 L236 62 L236 182 L222 196 Z" fill="url(#side)" stroke="url(#rim)" stroke-width="1.4" stroke-linejoin="round"/>
+    <path d="M34 76 L48 62 L236 62 L222 76 Z" fill="url(#top)" stroke="url(#rim)" stroke-width="1.4" stroke-linejoin="round"/>
+    <rect x="34" y="76" width="188" height="120" rx="18" fill="url(#front)" stroke="url(#rim)" stroke-width="1.8"/>
+  </g>
+
+  <path d="M62 64 L104 64 L78 75 L44 75 Z" fill="#ffffff" opacity=".5"/>
+  <path d="M48 62 H236" stroke="#ffffff" stroke-opacity=".85" stroke-width="1.4" stroke-linecap="round" fill="none"/>
+  <path d="M236 64 V180" stroke="#ffffff" stroke-opacity=".5" stroke-width="1.4" stroke-linecap="round" fill="none"/>
+
+  <!-- Pantalla -->
+  <rect x="48" y="88" width="128" height="82" rx="14" fill="#12103a" fill-opacity=".92" stroke="#ffffff" stroke-opacity=".55" stroke-width="1.6"/>
+  <g clip-path="url(#screenClip)">
+    <rect x="54" y="94" width="116" height="70" fill="url(#screen)"/>
+    <circle cx="124" cy="135" r="17" fill="url(#sun)"/>
+    <path d="M54 146 H170 V164 H54 Z" fill="#2a2270" opacity=".5"/>
+    <g fill="none" stroke="#9eeaff" stroke-width="1" stroke-opacity=".55">
+      <path d="M54 151 H170"/>
+      <path d="M62 164 L80 146 M88 164 L98 146 M128 164 L122 146 M150 164 L138 146 M166 164 L156 146"/>
+    </g>
+    <circle cx="124" cy="135" r="17" fill="none" stroke="#ffffff" stroke-opacity=".35" stroke-width="1"/>
+    <rect x="54" y="94" width="116" height="70" fill="url(#scan)"/>
+    <path d="M60 94 L98 94 L72 164 L54 164 Z" fill="url(#glass)" opacity=".34"/>
+  </g>
+  <path d="M60 98 Q62 94 68 93" stroke="#ffffff" stroke-opacity=".85" stroke-width="2" stroke-linecap="round" fill="none"/>
+
+  <!-- Mandos -->
+  <circle cx="199" cy="106" r="10.5" fill="url(#chrome)" stroke="#ffffff" stroke-opacity=".8" stroke-width="1.2"/>
+  <circle cx="199" cy="106" r="6" fill="none" stroke="#5c58a8" stroke-opacity=".5" stroke-width="1.2"/>
+  <path d="M199 98.5 V103.5" stroke="#3a3672" stroke-width="2" stroke-linecap="round" fill="none"/>
+  <circle cx="199" cy="134" r="10.5" fill="url(#chrome)" stroke="#ffffff" stroke-opacity=".8" stroke-width="1.2"/>
+  <circle cx="199" cy="134" r="6" fill="none" stroke="#5c58a8" stroke-opacity=".5" stroke-width="1.2"/>
+  <path d="M206.5 134 H201.5" stroke="#3a3672" stroke-width="2" stroke-linecap="round" fill="none"/>
+  <path d="M189 154 H209 M189 160 H209 M189 166 H209" stroke="#ffffff" stroke-opacity=".55" stroke-width="2" stroke-linecap="round" fill="none"/>
+  <circle cx="199" cy="180" r="5" fill="#ff9bdc" opacity=".35"/>
+  <circle cx="199" cy="180" r="2.8" fill="#ffd0ee"/>
+
+  <path d="M40 90 V184" stroke="#ffffff" stroke-opacity=".5" stroke-width="2" stroke-linecap="round" fill="none"/>
+  <path d="M42 88 Q46 84 54 82" stroke="#ffffff" stroke-opacity=".9" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+
+  <path d="M224 38 C225 46 226 47 234 48 C226 49 225 50 224 58 C223 50 222 49 214 48 C222 47 223 46 224 38 Z" fill="#ffffff" opacity=".92"/>
+  <path d="M28 46 C28.8 51 29.5 51.8 35 52.5 C29.5 53.2 28.8 54 28 59 C27.2 54 26.5 53.2 21 52.5 C26.5 51.8 27.2 51 28 46 Z" fill="#c9f3ff" opacity=".88"/>
+  <circle cx="18" cy="120" r="2" fill="#ffffff" opacity=".7"/>
+  <circle cx="240" cy="130" r="2" fill="#ffffff" opacity=".75"/>
+</svg>

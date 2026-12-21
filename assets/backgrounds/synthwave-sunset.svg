@@ -1,0 +1,251 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" role="img" aria-labelledby="titulo desc">
+  <title id="titulo">Atardecer synthwave con rejilla de neón</title>
+  <desc id="desc">Ilustración retro de los años ochenta: cielo nocturno violeta con estrellas, sol rayado amarillo, naranja y rosa sobre un horizonte de montañas oscuras, y una rejilla de neón cian y magenta en perspectiva.</desc>
+
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="650" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#040314"/>
+      <stop offset=".3" stop-color="#090623"/>
+      <stop offset=".56" stop-color="#1a0b40"/>
+      <stop offset=".78" stop-color="#43145e"/>
+      <stop offset=".93" stop-color="#87247a"/>
+      <stop offset="1" stop-color="#b9348c"/>
+    </linearGradient>
+
+    <linearGradient id="sunFill" x1="0" y1="320" x2="0" y2="640" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff5b0"/>
+      <stop offset=".22" stop-color="#ffd86b"/>
+      <stop offset=".48" stop-color="#ff9f5a"/>
+      <stop offset=".72" stop-color="#ff5fa2"/>
+      <stop offset="1" stop-color="#c64cff"/>
+    </linearGradient>
+
+    <radialGradient id="sunHalo" cx="1180" cy="480" r="320" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffb47d" stop-opacity=".38"/>
+      <stop offset=".35" stop-color="#ff5fa5" stop-opacity=".2"/>
+      <stop offset=".66" stop-color="#b43cff" stop-opacity=".09"/>
+      <stop offset="1" stop-color="#b43cff" stop-opacity="0"/>
+    </radialGradient>
+
+    <mask id="sunMask" maskUnits="userSpaceOnUse" x="1000" y="300" width="360" height="360">
+      <rect x="1000" y="300" width="360" height="138" fill="#ffffff"/>
+      <rect x="1000" y="446" width="360" height="16" fill="#ffffff"/>
+      <rect x="1000" y="470" width="360" height="19" fill="#ffffff"/>
+      <rect x="1000" y="498" width="360" height="21" fill="#ffffff"/>
+      <rect x="1000" y="529" width="360" height="23" fill="#ffffff"/>
+      <rect x="1000" y="563" width="360" height="25" fill="#ffffff"/>
+      <rect x="1000" y="600" width="360" height="26" fill="#ffffff"/>
+    </mask>
+
+    <linearGradient id="mountainFill" x1="0" y1="480" x2="0" y2="650" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1b0d3c"/>
+      <stop offset=".65" stop-color="#100828"/>
+      <stop offset="1" stop-color="#0a061c"/>
+    </linearGradient>
+
+    <linearGradient id="ridgeRim" x1="0" y1="0" x2="1600" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#38d9ff" stop-opacity=".5"/>
+      <stop offset=".2" stop-color="#b46bff" stop-opacity=".62"/>
+      <stop offset=".36" stop-color="#ff5fb4" stop-opacity=".62"/>
+      <stop offset=".62" stop-color="#ff8fb6" stop-opacity=".72"/>
+      <stop offset=".84" stop-color="#b46bff" stop-opacity=".6"/>
+      <stop offset="1" stop-color="#38d9ff" stop-opacity=".45"/>
+    </linearGradient>
+
+    <linearGradient id="horizonLine" x1="0" y1="0" x2="1600" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#00d9ff" stop-opacity="0"/>
+      <stop offset=".1" stop-color="#00d9ff" stop-opacity=".55"/>
+      <stop offset=".34" stop-color="#a98cff" stop-opacity=".5"/>
+      <stop offset=".55" stop-color="#ff5fb4" stop-opacity=".72"/>
+      <stop offset=".7" stop-color="#ffc17d" stop-opacity=".85"/>
+      <stop offset=".86" stop-color="#c46bff" stop-opacity=".62"/>
+      <stop offset="1" stop-color="#00d9ff" stop-opacity=".3"/>
+    </linearGradient>
+
+    <radialGradient id="horizonHaze" cx="800" cy="650" r="820" gradientUnits="userSpaceOnUse" gradientTransform="translate(0 650) scale(1 .085) translate(0 -650)">
+      <stop offset="0" stop-color="#ff8ac4" stop-opacity=".34"/>
+      <stop offset=".45" stop-color="#c85cff" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#c85cff" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="floorFill" x1="0" y1="650" x2="0" y2="1000" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1c0b42"/>
+      <stop offset=".35" stop-color="#0d0626"/>
+      <stop offset="1" stop-color="#04020d"/>
+    </linearGradient>
+
+    <linearGradient id="sunReflect" x1="0" y1="650" x2="0" y2="1000" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ff9dbf" stop-opacity=".3"/>
+      <stop offset=".4" stop-color="#ff5fa5" stop-opacity=".12"/>
+      <stop offset="1" stop-color="#ff5fa5" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="gridLines" x1="0" y1="0" x2="1600" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#00d9ff"/>
+      <stop offset=".3" stop-color="#7a7dff"/>
+      <stop offset=".56" stop-color="#ff4fb4"/>
+      <stop offset=".8" stop-color="#b46bff"/>
+      <stop offset="1" stop-color="#00d9ff"/>
+    </linearGradient>
+
+    <linearGradient id="gridFade" x1="0" y1="650" x2="0" y2="1000" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset=".1" stop-color="#ffffff" stop-opacity=".5"/>
+      <stop offset=".28" stop-color="#ffffff" stop-opacity="1"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="1"/>
+    </linearGradient>
+
+    <mask id="gridMask" maskUnits="userSpaceOnUse" x="0" y="650" width="1600" height="350">
+      <rect x="0" y="650" width="1600" height="350" fill="url(#gridFade)"/>
+    </mask>
+
+    <filter id="softGlow" x="-5%" y="-15%" width="110%" height="130%">
+      <feGaussianBlur stdDeviation="4"/>
+    </filter>
+
+    <filter id="rimGlow" x="-5%" y="-20%" width="110%" height="140%">
+      <feGaussianBlur stdDeviation="2.2"/>
+    </filter>
+
+    <linearGradient id="topFade" x1="0" y1="0" x2="0" y2="220" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#040311" stop-opacity=".7"/>
+      <stop offset="1" stop-color="#040311" stop-opacity="0"/>
+    </linearGradient>
+
+    <radialGradient id="vignette" cx="800" cy="520" r="960" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#020108" stop-opacity="0"/>
+      <stop offset=".62" stop-color="#020108" stop-opacity="0"/>
+      <stop offset="1" stop-color="#020108" stop-opacity=".62"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Cielo -->
+  <rect x="0" y="0" width="1600" height="650" fill="url(#sky)"/>
+
+  <!-- Estrellas -->
+  <g fill="#ffffff" opacity=".75">
+    <circle cx="42" cy="48" r="1.3"/>
+    <circle cx="118" cy="92" r=".9"/>
+    <circle cx="186" cy="36" r="1.1"/>
+    <circle cx="262" cy="74" r=".8"/>
+    <circle cx="344" cy="40" r="1.2"/>
+    <circle cx="418" cy="104" r=".9"/>
+    <circle cx="506" cy="58" r="1.1"/>
+    <circle cx="612" cy="28" r="1"/>
+    <circle cx="704" cy="92" r=".8"/>
+    <circle cx="790" cy="44" r="1.2"/>
+    <circle cx="884" cy="116" r=".9"/>
+    <circle cx="960" cy="60" r="1"/>
+    <circle cx="1034" cy="26" r=".8"/>
+    <circle cx="1098" cy="98" r="1.1"/>
+    <circle cx="1188" cy="48" r=".9"/>
+    <circle cx="1264" cy="112" r="1.2"/>
+    <circle cx="1342" cy="36" r=".8"/>
+    <circle cx="1420" cy="84" r="1"/>
+    <circle cx="1498" cy="44" r="1.1"/>
+    <circle cx="1568" cy="102" r=".9"/>
+    <circle cx="86" cy="168" r=".8"/>
+    <circle cx="322" cy="170" r=".9"/>
+    <circle cx="704" cy="196" r=".8"/>
+    <circle cx="1398" cy="184" r=".9"/>
+    <circle cx="1524" cy="232" r=".8"/>
+  </g>
+  <g fill="#9fe8ff" opacity=".55">
+    <circle cx="150" cy="132" r="1.4"/>
+    <circle cx="388" cy="150" r="1"/>
+    <circle cx="562" cy="120" r="1.3"/>
+    <circle cx="836" cy="148" r=".9"/>
+    <circle cx="1002" cy="172" r="1.2"/>
+    <circle cx="1222" cy="164" r="1"/>
+    <circle cx="1452" cy="142" r="1.3"/>
+    <circle cx="24" cy="246" r="1"/>
+    <circle cx="258" cy="242" r=".9"/>
+    <circle cx="1328" cy="258" r="1.1"/>
+    <circle cx="1578" cy="330" r="1"/>
+    <circle cx="90" cy="332" r=".9"/>
+  </g>
+  <g fill="#ffb6e6" opacity=".5">
+    <circle cx="66" cy="118" r="1"/>
+    <circle cx="230" cy="158" r=".9"/>
+    <circle cx="470" cy="172" r="1.1"/>
+    <circle cx="648" cy="196" r=".9"/>
+    <circle cx="912" cy="210" r="1"/>
+    <circle cx="1116" cy="186" r=".9"/>
+    <circle cx="1362" cy="206" r="1.1"/>
+    <circle cx="1508" cy="122" r=".9"/>
+    <circle cx="198" cy="288" r="1"/>
+    <circle cx="1202" cy="272" r=".9"/>
+    <circle cx="1560" cy="392" r=".8"/>
+  </g>
+  <g fill="#c9b8ff" opacity=".5">
+    <circle cx="300" cy="96" r=".9"/>
+    <circle cx="536" cy="214" r=".8"/>
+    <circle cx="740" cy="126" r="1"/>
+    <circle cx="1052" cy="134" r=".8"/>
+    <circle cx="1310" cy="86" r="1"/>
+    <circle cx="1436" cy="304" r=".8"/>
+    <circle cx="410" cy="308" r=".8"/>
+    <circle cx="160" cy="390" r=".8"/>
+  </g>
+  <g opacity=".72">
+    <path d="M250 112 252 118 258 120 252 122 250 128 248 122 242 120 248 118Z" fill="#ffffff"/>
+    <path d="M690 65 691.6 70.4 697 72 691.6 73.6 690 79 688.4 73.6 683 72 688.4 70.4Z" fill="#cdefff" opacity=".7"/>
+    <path d="M1418 123 1420.2 129.8 1427 132 1420.2 134.2 1418 141 1415.8 134.2 1409 132 1415.8 129.8Z" fill="#ffe6f4" opacity=".75"/>
+    <path d="M986 231.5 987.5 236 992 237.5 987.5 239 986 243.5 984.5 239 980 237.5 984.5 236Z" fill="#ffffff" opacity=".55"/>
+    <path d="M88 209 90 215 96 217 90 219 88 225 86 219 80 217 86 215Z" fill="#d7e9ff" opacity=".6"/>
+  </g>
+
+  <!-- Sol rayado -->
+  <circle cx="1180" cy="480" r="320" fill="url(#sunHalo)"/>
+  <circle cx="1180" cy="480" r="160" fill="url(#sunFill)" mask="url(#sunMask)"/>
+
+  <!-- Montañas -->
+  <path d="M0 650 0 600 40 580 88 602 130 548 168 570 216 494 252 522 290 500 334 558 376 540 428 586 474 572 528 606 576 618 624 638 672 650Z" fill="url(#mountainFill)"/>
+  <path d="M216 494 252 522 290 500 334 558 286 562 238 548Z" fill="#ff4fb0" opacity=".1"/>
+  <path d="M130 548 168 570 216 494 190 566 150 590Z" fill="#6fb8ff" opacity=".1"/>
+  <path d="M672 650 702 636 744 644 792 632 852 642 912 636 984 650Z" fill="url(#mountainFill)"/>
+  <path d="M1600 650 1600 606 1572 588 1540 614 1500 568 1470 592 1436 550 1400 592 1372 626 1340 650Z" fill="url(#mountainFill)"/>
+  <path d="M1436 550 1470 592 1500 568 1540 614 1492 604 1456 596Z" fill="#ff4fb0" opacity=".1"/>
+
+  <g fill="none" stroke="url(#ridgeRim)" stroke-width="2" stroke-linejoin="round" opacity=".5" filter="url(#rimGlow)">
+    <path d="M0 600 40 580 88 602 130 548 168 570 216 494 252 522 290 500 334 558 376 540 428 586 474 572 528 606 576 618 624 638 672 650"/>
+    <path d="M1600 606 1572 588 1540 614 1500 568 1470 592 1436 550 1400 592 1372 626 1340 650"/>
+  </g>
+  <g fill="none" stroke="url(#ridgeRim)" stroke-width="1.6" stroke-linejoin="round" opacity=".85">
+    <path d="M0 600 40 580 88 602 130 548 168 570 216 494 252 522 290 500 334 558 376 540 428 586 474 572 528 606 576 618 624 638 672 650"/>
+    <path d="M672 650 702 636 744 644 792 632 852 642 912 636 984 650"/>
+    <path d="M1600 606 1572 588 1540 614 1500 568 1470 592 1436 550 1400 592 1372 626 1340 650"/>
+  </g>
+
+  <!-- Resplandor del horizonte -->
+  <rect x="0" y="612" width="1600" height="76" fill="url(#horizonHaze)"/>
+  <rect x="0" y="646.5" width="1600" height="7" fill="url(#horizonLine)" opacity=".55" filter="url(#rimGlow)"/>
+  <rect x="0" y="649" width="1600" height="2.2" fill="url(#horizonLine)"/>
+
+  <!-- Suelo y reflejo del sol -->
+  <rect x="0" y="650" width="1600" height="350" fill="url(#floorFill)"/>
+  <path d="M1040 650 1320 650 1450 1000 910 1000Z" fill="url(#sunReflect)"/>
+  <g fill="#ffd2c2">
+    <rect x="1122" y="662" width="116" height="2" rx="1" opacity=".28"/>
+    <rect x="1104" y="674" width="152" height="2.2" rx="1.1" opacity=".24"/>
+    <rect x="1132" y="690" width="96" height="2.4" rx="1.2" opacity=".2"/>
+    <rect x="1098" y="710" width="164" height="2.6" rx="1.3" opacity=".16"/>
+    <rect x="1128" y="738" width="104" height="2.8" rx="1.4" opacity=".13"/>
+  </g>
+
+  <!-- Rejilla en perspectiva -->
+  <g mask="url(#gridMask)">
+    <g fill="none" stroke="url(#gridLines)" stroke-width="3" opacity=".6" filter="url(#softGlow)">
+      <path d="M800 650-1200 1000M800 650-1040 1000M800 650-880 1000M800 650-720 1000M800 650-560 1000M800 650-400 1000M800 650-240 1000M800 650-80 1000M800 650 80 1000M800 650 240 1000M800 650 400 1000M800 650 560 1000M800 650 720 1000M800 650 880 1000M800 650 1040 1000M800 650 1200 1000M800 650 1360 1000M800 650 1520 1000M800 650 1680 1000M800 650 1840 1000M800 650 2000 1000M800 650 2160 1000M800 650 2320 1000M800 650 2480 1000M800 650 2640 1000M800 650 2800 1000"/>
+      <path d="M-40 655H1640M-40 661H1640M-40 669H1640M-40 679H1640M-40 692H1640M-40 708H1640M-40 728H1640M-40 753H1640M-40 784H1640M-40 823H1640M-40 871H1640M-40 929H1640M-40 999H1640"/>
+    </g>
+    <g fill="none" stroke="url(#gridLines)" stroke-width="1.3" opacity=".82">
+      <path d="M800 650-1200 1000M800 650-1040 1000M800 650-880 1000M800 650-720 1000M800 650-560 1000M800 650-400 1000M800 650-240 1000M800 650-80 1000M800 650 80 1000M800 650 240 1000M800 650 400 1000M800 650 560 1000M800 650 720 1000M800 650 880 1000M800 650 1040 1000M800 650 1200 1000M800 650 1360 1000M800 650 1520 1000M800 650 1680 1000M800 650 1840 1000M800 650 2000 1000M800 650 2160 1000M800 650 2320 1000M800 650 2480 1000M800 650 2640 1000M800 650 2800 1000"/>
+      <path d="M-40 655H1640M-40 661H1640M-40 669H1640M-40 679H1640M-40 692H1640M-40 708H1640M-40 728H1640M-40 753H1640M-40 784H1640M-40 823H1640M-40 871H1640M-40 929H1640M-40 999H1640"/>
+    </g>
+  </g>
+
+  <!-- Oscurecido superior y viñeta -->
+  <rect x="0" y="0" width="1600" height="220" fill="url(#topFade)"/>
+  <rect x="0" y="0" width="1600" height="1000" fill="url(#vignette)"/>
+</svg>

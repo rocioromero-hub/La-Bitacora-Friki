@@ -30,6 +30,9 @@
       margin: 0;
       min-width: 320px;
       min-height: 100%;
+    }
+
+    html {
       background: var(--night);
     }
 
@@ -38,13 +41,99 @@
       overflow-x: hidden;
       color: var(--white);
       font-family: "Retron 2000", monospace;
-      background:
-        url('assets/backgrounds/retro-neon-pattern.svg'),
-        radial-gradient(circle at 50% 18%, rgba(53, 48, 180, 0.28), transparent 45%),
-        radial-gradient(circle at 82% 74%, rgba(216, 31, 160, 0.10), transparent 34%),
-        linear-gradient(180deg, #08051b 0%, #050411 72%, #03020b 100%);
-      background-size: 256px 256px, 100% 100%, 100% 100%, 100% 100%;
-      animation: retro-pattern-drift 24s linear infinite;
+      --scene-base: #050411;
+      --scene-tint-a-pos: 50% 18%;
+      --scene-tint-a: 53, 48, 180;
+      --scene-tint-a-alpha: 0.18;
+      --scene-tint-b-pos: 82% 74%;
+      --scene-tint-b: 216, 31, 160;
+      --scene-tint-b-alpha: 0.08;
+    }
+
+    /* Fondo synthwave (Emma + Pedro + Maria): paisaje fijo bajo el contenido.
+       La penúltima capa es el paisaje SVG y las tres superiores son solo
+       tintes/velos semitransparentes que se adaptan a cada sección con las
+       variables --scene-*; nunca tapan el contenido porque el pseudo-elemento
+       queda en z-index negativo y sin eventos de puntero. */
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -3;
+      pointer-events: none;
+      background-color: var(--scene-base, #050411);
+      background-image:
+        linear-gradient(180deg, rgba(4, 3, 17, 0.56) 0%, rgba(4, 3, 17, 0.2) 24%, rgba(4, 3, 17, 0.04) 46%, rgba(5, 4, 17, 0.4) 74%, rgba(3, 2, 11, 0.86) 100%),
+        radial-gradient(circle at var(--scene-tint-a-pos, 50% 18%), rgba(var(--scene-tint-a, 53, 48, 180), var(--scene-tint-a-alpha, 0.18)), transparent 45%),
+        radial-gradient(circle at var(--scene-tint-b-pos, 82% 74%), rgba(var(--scene-tint-b, 216, 31, 160), var(--scene-tint-b-alpha, 0.08)), transparent 34%),
+        url('assets/backgrounds/synthwave-sunset.svg');
+      background-size: 100% 100%, 100% 100%, 100% 100%, var(--scene-size, 108% 108%);
+      background-position: 0 0, 0 0, 0 0, 50% 50%;
+      background-repeat: no-repeat;
+      animation:
+        synthwave-drift 42s ease-in-out infinite alternate,
+        vhs-scene-glitch 9.5s steps(1, end) infinite,
+        vhs-brightness-flicker 7.3s steps(1, end) infinite;
+    }
+
+    /* Efecto VHS (Pedro + Maria): textura de cinta sobre el paisaje y bajo el
+       contenido. body::after queda en z-index -3; html::before (-2) rueda las
+       bandas de seguimiento y html::after (-1) pinta scanlines, tinte
+       cromático en los bordes y grano de cinta. El contenido siempre queda por
+       encima y ninguna capa captura el puntero. */
+    html::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: -2;
+      width: 100%;
+      height: 30vh;
+      pointer-events: none;
+      background-image:
+        linear-gradient(180deg, transparent 0%, rgba(124, 232, 255, 0.07) 28%, rgba(255, 255, 255, 0.16) 44%, rgba(255, 255, 255, 0.28) 49.5%, rgba(255, 255, 255, 0.12) 50.5%, rgba(255, 155, 213, 0.12) 54%, rgba(0, 0, 0, 0.28) 57%, rgba(0, 0, 0, 0.1) 64%, transparent 78%),
+        linear-gradient(180deg, transparent 0%, rgba(255, 255, 255, 0.08) 38%, rgba(124, 232, 255, 0.1) 50%, rgba(0, 0, 0, 0.17) 57%, transparent 75%);
+      background-size: 100% 24vh, 100% 7vh;
+      background-position: 0 0, 0 100%;
+      background-repeat: no-repeat;
+      transform: translate3d(0, -32vh, 0);
+      animation: vhs-tracking-roll 11s linear infinite;
+    }
+
+    html::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background-image:
+        repeating-linear-gradient(180deg, rgba(0, 0, 0, 0.24) 0 1px, transparent 1px 4px),
+        linear-gradient(90deg, rgba(124, 232, 255, 0.07) 0%, transparent 7%, transparent 93%, rgba(255, 155, 213, 0.07) 100%),
+        url('assets/backgrounds/vhs-noise.svg');
+      background-size: 100% 100%, 100% 100%, 160px 160px;
+      background-position: 0 0, 0 0, 0 0;
+      background-repeat: repeat, no-repeat, repeat;
+      opacity: 0.92;
+      animation:
+        vhs-grain 0.8s steps(1, end) infinite,
+        vhs-flicker 6.5s steps(1, end) infinite;
+    }
+
+    @media (max-aspect-ratio: 1/1) {
+      body {
+        --scene-size: cover;
+        --scene-from: 76% 42%;
+        --scene-to: 88% 58%;
+      }
+    }
+
+    /* Las estanterías traen un body con fondo propio en su <style> inline
+       (color #070716 opaco que taparía la capa ::after); se neutraliza con
+       la clase de página para que el paisaje y los tintes --scene-* se vean. */
+    body.page-blockbuster,
+    body.page-libroteca,
+    body.page-disquera {
+      background: transparent;
     }
 
     h1,
@@ -310,8 +399,30 @@
     }
 
     .category-card {
+      --card-accent-rgb: 130, 150, 255;
+      --card-accent-2-rgb: 255, 255, 255;
       min-width: 0;
       text-align: center;
+    }
+
+    .category-card#blockbuster {
+      --card-accent-rgb: 126, 214, 255;
+      --card-accent-2-rgb: 214, 239, 255;
+    }
+
+    .category-card#disquera {
+      --card-accent-rgb: 255, 155, 214;
+      --card-accent-2-rgb: 255, 224, 242;
+    }
+
+    .category-card#libroteca {
+      --card-accent-rgb: 255, 224, 140;
+      --card-accent-2-rgb: 255, 246, 210;
+    }
+
+    .category-card#cinemania {
+      --card-accent-rgb: 186, 164, 255;
+      --card-accent-2-rgb: 200, 236, 255;
     }
 
     .category-card__link {
@@ -328,36 +439,101 @@
       position: relative;
       display: grid;
       place-items: center;
-      height: 210px;
-      padding: 8px;
+      height: 218px;
+      padding: 10px 10px 14px;
       overflow: visible;
+      isolation: isolate;
     }
 
     .category-card__visual::before {
       content: "";
       position: absolute;
-      width: 118px;
-      height: 118px;
+      z-index: 0;
+      width: 168px;
+      height: 168px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(82, 60, 255, 0.24), transparent 70%);
-      filter: blur(10px);
+      background: radial-gradient(circle, rgba(var(--card-accent-rgb), 0.3) 0%, rgba(var(--card-accent-rgb), 0.12) 42%, transparent 70%);
+      filter: blur(14px);
+      opacity: 0.85;
+      transition: opacity 260ms ease, transform 260ms ease;
+    }
+
+    .category-card__visual::after {
+      content: "";
+      position: absolute;
+      z-index: 1;
+      left: 50%;
+      bottom: 12px;
+      width: 148px;
+      height: 22px;
+      transform: translateX(-50%);
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, rgba(var(--card-accent-rgb), 0.34) 0%, rgba(var(--card-accent-rgb), 0.1) 45%, transparent 72%);
+      filter: blur(6px);
+      opacity: 0.8;
+      transition: opacity 260ms ease, transform 260ms ease;
     }
 
     .category-card__visual img {
       position: relative;
       z-index: 2;
-      width: min(100%, 230px);
+      width: min(100%, 240px);
       height: 100%;
       object-fit: contain;
       object-position: center;
-      filter: drop-shadow(0 12px 13px rgba(0, 217, 255, 0.25));
-      transition: transform 220ms ease, filter 220ms ease;
+      filter:
+        drop-shadow(0 14px 16px rgba(8, 6, 40, 0.55))
+        drop-shadow(0 0 14px rgba(var(--card-accent-rgb), 0.26));
+      transition: transform 240ms cubic-bezier(0.2, 0.7, 0.3, 1), filter 240ms ease;
+      animation: category-float 7s ease-in-out infinite;
+      will-change: transform;
+    }
+
+    .category-card:nth-child(1) .category-card__visual img {
+      animation-delay: 0s;
+    }
+
+    .category-card:nth-child(2) .category-card__visual img {
+      animation-delay: -1.8s;
+    }
+
+    .category-card:nth-child(3) .category-card__visual img {
+      animation-delay: -3.6s;
+    }
+
+    .category-card:nth-child(4) .category-card__visual img {
+      animation-delay: -5.2s;
+    }
+
+    @keyframes category-float {
+      0%,
+      100% {
+        translate: 0 0;
+      }
+
+      50% {
+        translate: 0 -5px;
+      }
     }
 
     .category-card:hover .category-card__visual img,
     .category-card:focus-within .category-card__visual img {
-      transform: translateY(-5px) scale(1.035);
-      filter: drop-shadow(0 16px 20px rgba(0, 217, 255, 0.42));
+      transform: translateY(-5px) scale(1.04);
+      filter:
+        drop-shadow(0 18px 20px rgba(8, 6, 40, 0.6))
+        drop-shadow(0 0 20px rgba(var(--card-accent-rgb), 0.46));
+    }
+
+    .category-card:hover .category-card__visual::before,
+    .category-card:focus-within .category-card__visual::before {
+      opacity: 1;
+      transform: scale(1.06);
+    }
+
+    .category-card:hover .category-card__visual::after,
+    .category-card:focus-within .category-card__visual::after {
+      opacity: 1;
+      transform: translateX(-50%) scale(1.08);
     }
 
     .category-card__title {
@@ -429,9 +605,177 @@
       50% { opacity: 1; transform: scale(1.12); }
     }
 
-    @keyframes retro-pattern-drift {
-      from { background-position: 0 0, 0 0, 0 0, 0 0; }
-      to { background-position: 256px 256px, 0 0, 0 0, 0 0; }
+    @keyframes synthwave-drift {
+      from {
+        background-position: 0 0, 0 0, 0 0, var(--scene-from, 38% 44%);
+      }
+
+      to {
+        background-position: 0 0, 0 0, 0 0, var(--scene-to, 62% 56%);
+      }
+    }
+
+    /* Animaciones del efecto VHS (Maria): las bandas de seguimiento bajan de
+       arriba abajo, el grano salta a saltos, las capas parpadean muy despacio
+       y el paisaje tiembla un instante cada pocos segundos. */
+    @keyframes vhs-tracking-roll {
+      from {
+        transform: translate3d(0, -32vh, 0);
+      }
+
+      to {
+        transform: translate3d(0, 102vh, 0);
+      }
+    }
+
+    @keyframes vhs-grain {
+      0% {
+        background-position: 0 0, 0 0, 0 0;
+      }
+
+      12% {
+        background-position: 0 0, 0 0, -43px 27px;
+      }
+
+      25% {
+        background-position: 0 0, 0 0, 31px -58px;
+      }
+
+      37% {
+        background-position: 0 0, 0 0, -77px -19px;
+      }
+
+      50% {
+        background-position: 0 0, 0 0, 58px 41px;
+      }
+
+      62% {
+        background-position: 0 0, 0 0, -13px 73px;
+      }
+
+      75% {
+        background-position: 0 0, 0 0, 89px -34px;
+      }
+
+      87% {
+        background-position: 0 0, 0 0, -51px -71px;
+      }
+
+      100% {
+        background-position: 0 0, 0 0, 0 0;
+      }
+    }
+
+    @keyframes vhs-flicker {
+      0% {
+        opacity: 0.92;
+      }
+
+      9% {
+        opacity: 0.86;
+      }
+
+      10% {
+        opacity: 0.95;
+      }
+
+      11% {
+        opacity: 0.92;
+      }
+
+      38% {
+        opacity: 0.9;
+      }
+
+      39% {
+        opacity: 0.8;
+      }
+
+      40% {
+        opacity: 0.92;
+      }
+
+      74% {
+        opacity: 0.86;
+      }
+
+      75% {
+        opacity: 0.93;
+      }
+
+      76%,
+      100% {
+        opacity: 0.92;
+      }
+    }
+
+    @keyframes vhs-brightness-flicker {
+      0% {
+        opacity: 1;
+      }
+
+      4% {
+        opacity: 0.9;
+      }
+
+      5% {
+        opacity: 1;
+      }
+
+      32% {
+        opacity: 1;
+      }
+
+      33% {
+        opacity: 0.87;
+      }
+
+      34% {
+        opacity: 0.97;
+      }
+
+      35% {
+        opacity: 1;
+      }
+
+      67% {
+        opacity: 1;
+      }
+
+      68% {
+        opacity: 0.92;
+      }
+
+      69%,
+      100% {
+        opacity: 1;
+      }
+    }
+
+    @keyframes vhs-scene-glitch {
+      0%,
+      86%,
+      90%,
+      98%,
+      100% {
+        transform: translate3d(0, 0, 0) scale(1.006);
+      }
+
+      87% {
+        transform: translate3d(1.8px, -0.8px, 0) scale(1.006);
+      }
+
+      88% {
+        transform: translate3d(-1.2px, 0.6px, 0) scale(1.006);
+      }
+
+      89% {
+        transform: translate3d(0.8px, 0, 0) scale(1.006);
+      }
+
+      97% {
+        transform: translate3d(1.2px, 0.5px, 0) scale(1.006);
+      }
     }
 
     @media (max-width: 960px) {
@@ -548,7 +892,19 @@
       }
 
       .category-card__visual {
-        height: 140px;
+        height: 150px;
+        padding: 8px 8px 10px;
+      }
+
+      .category-card__visual::before {
+        width: 128px;
+        height: 128px;
+      }
+
+      .category-card__visual::after {
+        bottom: 6px;
+        width: 112px;
+        height: 16px;
       }
 
       .category-card__visual img {
@@ -568,7 +924,7 @@
 
     @media (max-width: 400px) {
       .category-card__visual {
-        height: 118px;
+        height: 126px;
       }
 
       .category-card__title {
@@ -1491,12 +1847,13 @@
         --page-accent-2-rgb: 255, 226, 168;
         --page-accent-deep: #5a2d0c;
         --page-ink: #1a1205;
-        background:
-            url('assets/backgrounds/retro-neon-pattern.svg'),
-            radial-gradient(circle at 50% 14%, rgba(255, 179, 71, 0.18), transparent 46%),
-            radial-gradient(circle at 84% 76%, rgba(255, 92, 92, 0.10), transparent 36%),
-            linear-gradient(180deg, #140b05 0%, #06040d 70%, #03020b 100%);
-        background-size: 256px 256px, 100% 100%, 100% 100%, 100% 100%;
+        --scene-base: #0a0612;
+        --scene-tint-a-pos: 50% 14%;
+        --scene-tint-a: 255, 179, 71;
+        --scene-tint-a-alpha: 0.14;
+        --scene-tint-b-pos: 84% 76%;
+        --scene-tint-b: 255, 92, 92;
+        --scene-tint-b-alpha: 0.08;
     }
 
     body.page-disquera {
@@ -1506,12 +1863,13 @@
         --page-accent-2-rgb: 94, 234, 212;
         --page-accent-deep: #3c105e;
         --page-ink: #12041a;
-        background:
-            url('assets/backgrounds/retro-neon-pattern.svg'),
-            radial-gradient(circle at 50% 14%, rgba(255, 44, 168, 0.20), transparent 46%),
-            radial-gradient(circle at 84% 76%, rgba(94, 234, 212, 0.12), transparent 36%),
-            linear-gradient(180deg, #0b0620 0%, #050411 70%, #02020a 100%);
-        background-size: 256px 256px, 100% 100%, 100% 100%, 100% 100%;
+        --scene-base: #070418;
+        --scene-tint-a-pos: 50% 14%;
+        --scene-tint-a: 255, 44, 168;
+        --scene-tint-a-alpha: 0.16;
+        --scene-tint-b-pos: 84% 76%;
+        --scene-tint-b: 94, 234, 212;
+        --scene-tint-b-alpha: 0.10;
     }
 
     /* Cabecera de página: título, riel de luz y botón de registro */
@@ -1821,10 +2179,17 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
+      html::before,
+      html::after,
+      body::after,
       body.page-libroteca,
       body.page-disquera,
       body.page-cinemania {
         animation: none !important;
+      }
+
+      html::before {
+        display: none;
       }
     }
 
@@ -1839,15 +2204,16 @@
       --page-accent-2-rgb: 255, 209, 102;
       --page-accent-deep: #103c3b;
       --page-ink: #041412;
+      --scene-base: #050a16;
+      --scene-tint-a-pos: 22% 24%;
+      --scene-tint-a: 94, 234, 212;
+      --scene-tint-a-alpha: 0.12;
+      --scene-tint-b-pos: 82% 76%;
+      --scene-tint-b: 255, 44, 168;
+      --scene-tint-b-alpha: 0.10;
       display: flex;
       flex-direction: column;
       min-height: 100vh;
-      background:
-        url('assets/backgrounds/retro-neon-pattern.svg'),
-        radial-gradient(circle at 22% 24%, rgba(94, 234, 212, 0.14), transparent 42%),
-        radial-gradient(circle at 82% 76%, rgba(255, 44, 168, 0.12), transparent 40%),
-        linear-gradient(180deg, #071422 0%, #050816 58%, #03030c 100%);
-      background-size: 256px 256px, 100% 100%, 100% 100%, 100% 100%;
     }
 
     /* Capa de líneas CRT sobre la página (como en las demás secciones) */
@@ -3429,61 +3795,72 @@
     }
 
     /* ==========================================================================
-       Estanterías holográficas por sección (Pedro)
+       Estanterías holográficas suaves por sección (Pedro + guía de Emma)
        Azul en El Blockbuster, rosa en La Disquera y amarillo en La Libroteca.
+       Holograma translúcido de baja intensidad: acentos pastel, menos brillo,
+       líneas finas y un irisado lento que recorre baldas y marcos.
        Se sobreescriben los estilos inline de madera con mayor especificidad.
        ========================================================================== */
 
+    body.page-blockbuster,
+    body.page-disquera,
+    body.page-libroteca {
+        --shelf-sheen: linear-gradient(100deg, rgba(var(--shelf-accent-2-rgb), 0) 0%, rgba(var(--shelf-accent-2-rgb), 0.28) 28%, rgba(var(--shelf-accent-3-rgb), 0.22) 48%, rgba(255, 255, 255, 0.3) 62%, rgba(var(--shelf-accent-rgb), 0.14) 80%, rgba(var(--shelf-accent-rgb), 0) 100%);
+    }
+
     body.page-blockbuster {
-        --shelf-accent: #9cc9ff;
-        --shelf-accent-rgb: 156, 201, 255;
-        --shelf-accent-2: #d6efff;
-        --shelf-accent-2-rgb: 214, 239, 255;
-        --shelf-accent-3: #c3b5ff;
-        --shelf-deep: #17325e;
-        --shelf-deep-rgb: 23, 50, 94;
+        --shelf-accent: #a9d4ff;
+        --shelf-accent-rgb: 169, 212, 255;
+        --shelf-accent-2: #e2f3ff;
+        --shelf-accent-2-rgb: 226, 243, 255;
+        --shelf-accent-3: #c9bcff;
+        --shelf-accent-3-rgb: 201, 188, 255;
+        --shelf-deep: #1b3763;
+        --shelf-deep-rgb: 27, 55, 99;
         --shelf-text: #eef8ff;
-        --shelf-beam: linear-gradient(100deg, rgba(154, 197, 255, 0.45) 0%, rgba(156, 201, 255, 0.68) 20%, rgba(214, 239, 255, 0.82) 38%, rgba(255, 255, 255, 0.9) 50%, rgba(214, 239, 255, 0.8) 62%, rgba(195, 181, 255, 0.68) 80%, rgba(140, 183, 255, 0.45) 100%);
+        --shelf-beam: linear-gradient(100deg, rgba(146, 200, 255, 0.18) 0%, rgba(169, 212, 255, 0.34) 22%, rgba(224, 242, 255, 0.48) 42%, rgba(255, 255, 255, 0.44) 53%, rgba(224, 242, 255, 0.44) 64%, rgba(193, 176, 255, 0.34) 84%, rgba(146, 200, 255, 0.18) 100%);
     }
 
     body.page-disquera {
-        --shelf-accent: #ffa8dc;
-        --shelf-accent-rgb: 255, 168, 220;
-        --shelf-accent-2: #ffe0f2;
-        --shelf-accent-2-rgb: 255, 224, 242;
-        --shelf-accent-3: #cbb8ff;
-        --shelf-deep: #4a1d45;
-        --shelf-deep-rgb: 74, 29, 69;
+        --shelf-accent: #ffb3df;
+        --shelf-accent-rgb: 255, 179, 223;
+        --shelf-accent-2: #ffe4f4;
+        --shelf-accent-2-rgb: 255, 228, 244;
+        --shelf-accent-3: #cbbdff;
+        --shelf-accent-3-rgb: 203, 189, 255;
+        --shelf-deep: #4d1f48;
+        --shelf-deep-rgb: 77, 31, 72;
         --shelf-text: #fff2fb;
-        --shelf-beam: linear-gradient(100deg, rgba(255, 160, 220, 0.45) 0%, rgba(255, 168, 220, 0.68) 20%, rgba(255, 224, 242, 0.82) 38%, rgba(255, 255, 255, 0.9) 50%, rgba(255, 224, 242, 0.8) 62%, rgba(184, 242, 236, 0.72) 78%, rgba(203, 184, 255, 0.68) 92%, rgba(255, 150, 215, 0.45) 100%);
+        --shelf-beam: linear-gradient(100deg, rgba(255, 168, 220, 0.18) 0%, rgba(255, 179, 223, 0.34) 22%, rgba(255, 226, 244, 0.48) 42%, rgba(255, 255, 255, 0.44) 53%, rgba(255, 226, 244, 0.44) 64%, rgba(186, 240, 238, 0.36) 80%, rgba(199, 184, 255, 0.34) 92%, rgba(255, 168, 220, 0.18) 100%);
     }
 
     body.page-libroteca {
-        --shelf-accent: #ffe98f;
-        --shelf-accent-rgb: 255, 233, 143;
-        --shelf-accent-2: #fff8d2;
-        --shelf-accent-2-rgb: 255, 248, 210;
-        --shelf-accent-3: #d8f5a6;
-        --shelf-deep: #463c12;
-        --shelf-deep-rgb: 70, 60, 18;
+        --shelf-accent: #ffe9a0;
+        --shelf-accent-rgb: 255, 233, 160;
+        --shelf-accent-2: #fff6d4;
+        --shelf-accent-2-rgb: 255, 246, 212;
+        --shelf-accent-3: #d3eec0;
+        --shelf-accent-3-rgb: 211, 238, 192;
+        --shelf-deep: #453c16;
+        --shelf-deep-rgb: 69, 60, 22;
         --shelf-text: #fffbe8;
-        --shelf-beam: linear-gradient(100deg, rgba(255, 226, 120, 0.45) 0%, rgba(255, 233, 143, 0.68) 20%, rgba(255, 248, 210, 0.82) 38%, rgba(255, 255, 255, 0.9) 50%, rgba(255, 248, 210, 0.8) 62%, rgba(216, 245, 166, 0.72) 78%, rgba(255, 205, 130, 0.68) 92%, rgba(255, 226, 120, 0.45) 100%);
+        --shelf-beam: linear-gradient(100deg, rgba(255, 222, 118, 0.18) 0%, rgba(255, 233, 160, 0.34) 22%, rgba(255, 246, 212, 0.48) 42%, rgba(255, 255, 255, 0.44) 53%, rgba(255, 246, 212, 0.44) 64%, rgba(208, 238, 186, 0.36) 80%, rgba(255, 210, 142, 0.34) 92%, rgba(255, 222, 118, 0.18) 100%);
     }
 
     body.page-blockbuster #woodenCabinet,
     body.page-disquera #woodenCabinet,
     body.page-libroteca #woodenCabinet {
-        border-color: rgba(var(--shelf-accent-rgb), 0.78);
-        background: linear-gradient(180deg, rgba(10, 12, 28, 0.58) 0%, rgba(var(--shelf-deep-rgb), 0.4) 45%, rgba(6, 8, 20, 0.66) 100%);
-        -webkit-backdrop-filter: blur(2px) saturate(1.12);
-        backdrop-filter: blur(2px) saturate(1.12);
+        border-color: rgba(var(--shelf-accent-rgb), 0.54);
+        background: linear-gradient(180deg, rgba(10, 12, 28, 0.64) 0%, rgba(var(--shelf-deep-rgb), 0.36) 45%, rgba(6, 8, 20, 0.7) 100%);
+        -webkit-backdrop-filter: blur(3px) saturate(1.05);
+        backdrop-filter: blur(3px) saturate(1.05);
         box-shadow:
-            inset 0 0 36px rgba(0, 0, 0, 0.62),
-            inset 0 0 0 2px rgba(var(--shelf-accent-2-rgb), 0.5),
-            inset 0 0 28px rgba(var(--shelf-accent-rgb), 0.22),
-            0 0 20px rgba(var(--shelf-accent-rgb), 0.42),
-            0 0 52px rgba(var(--shelf-accent-rgb), 0.22),
-            0 20px 48px rgba(0, 0, 0, 0.85);
+            inset 0 0 34px rgba(0, 0, 0, 0.55),
+            inset 0 0 0 1px rgba(var(--shelf-accent-2-rgb), 0.32),
+            inset 0 0 30px rgba(var(--shelf-accent-rgb), 0.1),
+            0 0 18px rgba(var(--shelf-accent-rgb), 0.2),
+            0 0 46px rgba(var(--shelf-accent-rgb), 0.1),
+            0 18px 44px rgba(0, 0, 0, 0.78);
     }
 
     body.page-blockbuster #woodenCabinet::before,
@@ -3493,86 +3870,117 @@
     body.page-libroteca #woodenCabinet::before,
     body.page-libroteca #woodenCabinet::after {
         background:
-            linear-gradient(90deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.5) 16%, rgba(255, 255, 255, 0.05) 32%, rgba(255, 255, 255, 0.38) 50%, rgba(255, 255, 255, 0.04) 68%, rgba(255, 255, 255, 0.46) 86%, rgba(255, 255, 255, 0.08) 100%),
-            repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.14) 0 2px, transparent 2px 22px),
-            var(--shelf-beam);
-        border-top: 1px solid rgba(255, 255, 255, 0.7);
-        border-bottom: 2px solid rgba(8, 12, 28, 0.55);
+            repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.05) 0 1px, transparent 1px 28px),
+            var(--shelf-beam),
+            var(--shelf-sheen);
+        background-size: auto, 180% 100%, 240% 100%;
+        background-position: 0 0, 0% 50%, 0% 50%;
+        border-top: 1px solid rgba(255, 255, 255, 0.36);
+        border-bottom: 1px solid rgba(8, 12, 28, 0.4);
         box-shadow:
-            0 0 14px rgba(var(--shelf-accent-rgb), 0.45),
-            inset 0 1px 2px rgba(255, 255, 255, 0.6);
+            0 0 10px rgba(var(--shelf-accent-rgb), 0.2),
+            inset 0 1px 1px rgba(255, 255, 255, 0.32);
+        animation: shelf-iridescence 18s ease-in-out infinite alternate;
     }
 
     body.page-blockbuster .wood-tier-shelf,
     body.page-disquera .wood-tier-shelf,
     body.page-libroteca .wood-tier-shelf {
         background:
-            repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.2) 0 2px, transparent 2px 18px),
-            var(--shelf-beam);
-        border-top: 1px solid rgba(255, 255, 255, 0.8);
-        border-bottom: 2px solid rgba(10, 14, 32, 0.45);
+            repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.06) 0 1px, transparent 1px 24px),
+            var(--shelf-beam),
+            var(--shelf-sheen);
+        background-size: auto, 180% 100%, 240% 100%;
+        background-position: 0 0, 0% 50%, 0% 50%;
+        border-top: 1px solid rgba(255, 255, 255, 0.42);
+        border-bottom: 1px solid rgba(10, 14, 32, 0.32);
         box-shadow:
-            0 0 14px rgba(var(--shelf-accent-rgb), 0.52),
-            0 4px 12px rgba(0, 0, 0, 0.62),
-            0 10px 22px rgba(0, 0, 0, 0.5),
-            inset 0 1px 2px rgba(255, 255, 255, 0.75);
+            0 0 10px rgba(var(--shelf-accent-rgb), 0.22),
+            0 4px 10px rgba(0, 0, 0, 0.46),
+            0 8px 18px rgba(0, 0, 0, 0.34),
+            inset 0 1px 1px rgba(255, 255, 255, 0.4);
+        animation: shelf-iridescence 22s ease-in-out infinite alternate;
+    }
+
+    @keyframes shelf-iridescence {
+        0% {
+            background-position: 0 0, 0% 50%, 0% 50%;
+        }
+
+        100% {
+            background-position: 0 0, 100% 50%, 100% 50%;
+        }
     }
 
     body.page-blockbuster .wood-shelf-depth-chamber,
     body.page-disquera .wood-shelf-depth-chamber,
     body.page-libroteca .wood-shelf-depth-chamber {
         background:
-            linear-gradient(180deg, rgba(6, 8, 20, 0.8) 0%, rgba(var(--shelf-deep-rgb), 0.44) 24%, rgba(var(--shelf-accent-rgb), 0.2) 72%, rgba(4, 6, 16, 0.84) 100%),
-            repeating-linear-gradient(90deg, rgba(var(--shelf-deep-rgb), 0.58) 0px, rgba(var(--shelf-accent-rgb), 0.42) 58px, rgba(var(--shelf-deep-rgb), 0.62) 62px);
+            linear-gradient(180deg, rgba(6, 8, 20, 0.82) 0%, rgba(var(--shelf-deep-rgb), 0.36) 26%, rgba(var(--shelf-accent-rgb), 0.1) 72%, rgba(4, 6, 16, 0.86) 100%),
+            repeating-linear-gradient(90deg, rgba(var(--shelf-deep-rgb), 0.34) 0px, rgba(var(--shelf-accent-rgb), 0.16) 58px, rgba(var(--shelf-deep-rgb), 0.38) 62px);
         box-shadow:
-            inset 0 16px 28px rgba(0, 0, 0, 0.72),
-            inset 0 -10px 18px rgba(0, 0, 0, 0.62),
-            inset 12px 0 20px rgba(0, 0, 0, 0.52),
-            inset -12px 0 20px rgba(0, 0, 0, 0.52),
-            inset 0 0 30px rgba(var(--shelf-accent-rgb), 0.18);
+            inset 0 14px 24px rgba(0, 0, 0, 0.58),
+            inset 0 -8px 16px rgba(0, 0, 0, 0.5),
+            inset 10px 0 18px rgba(0, 0, 0, 0.4),
+            inset -10px 0 18px rgba(0, 0, 0, 0.4),
+            inset 0 0 28px rgba(var(--shelf-accent-rgb), 0.08);
     }
 
     body.page-blockbuster #woodenCabinet.wood-grain-frame,
     body.page-disquera #woodenCabinet.wood-grain-frame,
     body.page-libroteca #woodenCabinet.wood-grain-frame {
         background:
-            linear-gradient(180deg, rgba(8, 10, 24, 0.58) 0%, rgba(var(--shelf-deep-rgb), 0.42) 38%, rgba(6, 8, 20, 0.55) 68%, rgba(3, 4, 12, 0.7) 100%),
-            repeating-linear-gradient(90deg, rgba(var(--shelf-deep-rgb), 0.66) 0px, rgba(var(--shelf-accent-rgb), 0.32) 58px, rgba(var(--shelf-deep-rgb), 0.66) 62px);
+            linear-gradient(180deg, rgba(8, 10, 24, 0.64) 0%, rgba(var(--shelf-deep-rgb), 0.36) 38%, rgba(6, 8, 20, 0.58) 68%, rgba(3, 4, 12, 0.74) 100%),
+            repeating-linear-gradient(90deg, rgba(var(--shelf-deep-rgb), 0.36) 0px, rgba(var(--shelf-accent-rgb), 0.16) 58px, rgba(var(--shelf-deep-rgb), 0.36) 62px);
         background-size: 100% 100%, 124px 100%;
     }
 
     body.page-blockbuster .vhs-shelf-surface,
     body.page-disquera .vhs-shelf-surface,
     body.page-libroteca .vhs-shelf-surface {
-        background: linear-gradient(180deg, rgba(var(--shelf-accent-rgb), 0.14) 0%, rgba(6, 8, 20, 0.5) 60%, rgba(4, 6, 14, 0.7) 100%);
-        border-bottom: 2px solid rgba(var(--shelf-accent-rgb), 0.42);
+        background: linear-gradient(180deg, rgba(var(--shelf-accent-rgb), 0.08) 0%, rgba(6, 8, 20, 0.56) 60%, rgba(4, 6, 14, 0.74) 100%);
+        border-bottom: 1px solid rgba(var(--shelf-accent-rgb), 0.28);
     }
 
     body.page-blockbuster .vhs-shelf-row,
     body.page-disquera .vhs-shelf-row,
     body.page-libroteca .vhs-shelf-row {
-        border-top-color: rgba(var(--shelf-accent-2-rgb), 0.35);
-        border-bottom-color: rgba(6, 8, 20, 0.55);
+        border-top-color: rgba(var(--shelf-accent-2-rgb), 0.2);
+        border-bottom-color: rgba(6, 8, 20, 0.5);
     }
 
     body.page-blockbuster .vhs-shelf-row[data-custom-row="true"],
     body.page-disquera .vhs-shelf-row[data-custom-row="true"],
     body.page-libroteca .vhs-shelf-row[data-custom-row="true"] {
-        border-top-color: rgba(var(--shelf-accent-2-rgb), 0.7);
+        border-top-color: rgba(var(--shelf-accent-2-rgb), 0.46);
     }
 
     body.page-blockbuster .vhs-empty-shelf,
     body.page-disquera .vhs-empty-shelf,
     body.page-libroteca .vhs-empty-shelf {
-        border-color: rgba(var(--shelf-accent-2-rgb), 0.78);
-        background: rgba(var(--shelf-deep-rgb), 0.62);
-        -webkit-backdrop-filter: blur(2px);
-        backdrop-filter: blur(2px);
+        border-color: rgba(var(--shelf-accent-2-rgb), 0.5);
+        background: rgba(var(--shelf-deep-rgb), 0.5);
+        -webkit-backdrop-filter: blur(3px);
+        backdrop-filter: blur(3px);
         box-shadow:
-            0 10px 28px rgba(0, 0, 0, 0.6),
-            0 0 22px rgba(var(--shelf-accent-rgb), 0.26),
-            inset 0 0 22px rgba(0, 0, 0, 0.4);
+            0 10px 26px rgba(0, 0, 0, 0.5),
+            0 0 18px rgba(var(--shelf-accent-rgb), 0.16),
+            inset 0 0 20px rgba(0, 0, 0, 0.34);
         color: var(--shelf-text);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        body.page-blockbuster #woodenCabinet::before,
+        body.page-blockbuster #woodenCabinet::after,
+        body.page-disquera #woodenCabinet::before,
+        body.page-disquera #woodenCabinet::after,
+        body.page-libroteca #woodenCabinet::before,
+        body.page-libroteca #woodenCabinet::after,
+        body.page-blockbuster .wood-tier-shelf,
+        body.page-disquera .wood-tier-shelf,
+        body.page-libroteca .wood-tier-shelf {
+            animation: none;
+        }
     }
 
     /* ==========================================================================
@@ -3991,5 +4399,33 @@
 @media (prefers-reduced-motion: reduce) {
     .sync-badge[data-sync-state="syncing"]::before {
         animation: none;
+    }
+}
+
+/* ================================================================== */
+/* Cursor retro con partículas (Maria + guía de Emma)                 */
+/* Canvas fijo, decorativo y sin captura de eventos de puntero.        */
+/* ================================================================== */
+
+.cursor-fx {
+    position: fixed;
+    inset: 0;
+    z-index: 70;
+    display: block;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    mix-blend-mode: screen;
+    opacity: 0.92;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .category-card__visual img {
+        animation: none;
+        translate: none;
+    }
+
+    .cursor-fx {
+        display: none;
     }
 }
