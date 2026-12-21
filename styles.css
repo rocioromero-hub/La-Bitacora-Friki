@@ -3964,7 +3964,8 @@
     animation: sync-badge-pulse 1.1s ease-in-out infinite;
 }
 
-.sync-badge[data-sync-state="error"] {
+.sync-badge[data-sync-state="error"],
+.sync-badge[data-sync-state="denied"] {
     border-color: rgba(255, 123, 156, 0.55);
     color: #ff7b9c;
 }

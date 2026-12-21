@@ -54,14 +54,16 @@
     local: 'MODO LOCAL · SOLO EN ESTE NAVEGADOR',
     syncing: 'SINCRONIZANDO…',
     synced: 'BASE DE DATOS COMPARTIDA · SINCRONIZADO',
-    error: 'SIN CONEXIÓN · SE GUARDA EN ESTE NAVEGADOR'
+    error: 'SIN CONEXIÓN · SE GUARDA EN ESTE NAVEGADOR',
+    denied: 'SUPABASE SIN PERMISOS · EJECUTA schema.sql'
   });
 
   const BADGE_TITLE = Object.freeze({
     local: 'Los registros solo se guardan en este navegador. Añade la URL y la clave de Supabase en config.js para compartirlos entre dispositivos.',
     syncing: 'Comprobando la base de datos compartida…',
     synced: 'Los registros se guardan en la base de datos compartida y se ven en cualquier dispositivo.',
-    error: 'No se pudo contactar con la base de datos compartida. Los cambios siguen guardados en este navegador y se subirán al recuperar la conexión.'
+    error: 'No se pudo contactar con la base de datos compartida. Los cambios siguen guardados en este navegador y se subirán al recuperar la conexión. Si acabas de activar Supabase, vuelve a ejecutar supabase/schema.sql en su SQL Editor.',
+    denied: 'Supabase rechazó la petición: faltan permisos en las tablas o aún no se ha ejecutado supabase/schema.sql. Ábrelo en Supabase → SQL Editor → Run y recarga la página.'
   });
 
   /* ------------------------------------------------------------------ */
@@ -122,11 +124,23 @@
     if (error.dbCode === 'timeout') {
       return 'tiempo de espera agotado';
     }
+    const denied = error.dbCode === 'http' && (error.status === 401 || error.status === 403);
+    if (denied) {
+      return 'permiso denegado por la base de datos; vuelve a ejecutar supabase/schema.sql en Supabase';
+    }
     if (error.dbCode === 'network') {
       return 'sin conexión';
     }
     return String(error.message || error);
   };
+
+  // 401/403 (sin GRANT o RLS) y 404 (tabla inexistente) indican que falta
+  // ejecutar supabase/schema.sql; se muestra un aviso específico en el badge.
+  const isSetupError = (error) => Boolean(error)
+    && error.dbCode === 'http'
+    && [401, 403, 404].includes(error.status);
+
+  const failureState = (error) => (isSetupError(error) ? 'denied' : 'error');
 
   const emptyState = () => ({
     version: 1,
@@ -747,7 +761,7 @@
           seq = await provider.nextSeq(section);
           continue;
         }
-        setStatus({ state: 'error', error: errorText(error) });
+        setStatus({ state: failureState(error), error: errorText(error) });
         throw error;
       }
     }
@@ -779,7 +793,7 @@
       await provider.update(section, seq, data);
       setStatus({ state: 'synced', lastSync: nowIso(), error: '' });
     } catch (error) {
-      setStatus({ state: 'error', error: errorText(error) });
+      setStatus({ state: failureState(error), error: errorText(error) });
       throw error;
     }
   };
@@ -811,7 +825,7 @@
       if (error && error.dbCode !== 'bad-link' && error.dbCode !== 'bad-section') {
         rememberPendingLink(section, key, cleanUrl);
       }
-      setStatus({ state: 'error', error: errorText(error) });
+      setStatus({ state: failureState(error), error: errorText(error) });
       throw error;
     }
   };
@@ -919,7 +933,7 @@
       emit('bitacora:datos-actualizados', { section });
       return state;
     } catch (error) {
-      setStatus({ state: 'error', error: errorText(error) });
+      setStatus({ state: failureState(error), error: errorText(error) });
       throw error;
     }
   };

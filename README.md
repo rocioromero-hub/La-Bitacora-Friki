@@ -9,7 +9,7 @@ Los registros y enlaces de El Blockbuster, La Disquera y La Libroteca se guardan
 ### Activarla una sola vez
 
 1. Crea una cuenta gratuita en <https://supabase.com> y un proyecto nuevo.
-2. En el proyecto, abre **SQL Editor → New query**, pega el contenido de `supabase/schema.sql` y pulsa **Run**.
+2. En el proyecto, abre **SQL Editor → New query**, pega el contenido de `supabase/schema.sql` y pulsa **Run**. El script incluye los `GRANT` para el rol `anon`; sin ellos Supabase responde `401 permission denied for table entries`. Si ya lo ejecutaste antes sin esa parte, vuelve a ejecutar el archivo actualizado (es idempotente).
 3. Abre **Project Settings → API** y copia **Project URL** y la clave **anon public**.
 4. Rellena `config.js` con esos dos datos:
 
@@ -27,6 +27,7 @@ La etiqueta junto al título de cada estantería indica el estado:
 
 - **BASE DE DATOS COMPARTIDA · SINCRONIZADO**: todo se guarda en la nube y se ve en cualquier dispositivo.
 - **SINCRONIZANDO…**: se está comprobando o subiendo algún cambio.
+- **SUPABASE SIN PERMISOS · EJECUTA schema.sql**: Supabase rechazó la lectura/escritura (401/403/404); suele faltar ejecutar o volver a ejecutar `supabase/schema.sql` en el SQL Editor.
 - **SIN CONEXIÓN · SE GUARDA EN ESTE NAVEGADOR**: los cambios quedan en la copia local y se suben al recuperar la conexión.
 - **MODO LOCAL · SOLO EN ESTE NAVEGADOR**: falta configurar `config.js` (o el proveedor está en `local`).
 

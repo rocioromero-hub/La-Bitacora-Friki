@@ -25,6 +25,14 @@ create table if not exists public.links (
 alter table public.entries enable row level security;
 alter table public.links enable row level security;
 
+-- Permisos de tabla para el rol anónimo (clave pública "anon" / "publishable").
+-- Las políticas RLS de abajo no bastan por sí solas: sin estos GRANT,
+-- Supabase responde 401 "permission denied for table public.entries".
+grant usage on schema public to anon;
+grant select, insert, update on public.entries to anon;
+grant select, insert, update, delete on public.links to anon;
+grant usage, select on all sequences in schema public to anon;
+
 -- La bitácora es pública: cualquiera puede leer, registrar y editar.
 -- No se permite borrar fichas (entries); los enlaces sí se pueden quitar.
 
